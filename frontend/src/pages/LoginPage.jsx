@@ -1,14 +1,14 @@
 import { useState, useContext } from "react";
 import { useForm } from "react-hook-form";
-import ScoopLogo from "../assets/Logo/Logo.png";
+import Logo from "../assets/Logo/Logo.svg";
 import { loginUser } from "../utils/apiService";
 import AuthContext from "../context/AuthContext";
 import Button from "../components/Button";
 import { Link } from "react-router-dom";
 
 // Public demo account, created by backend/src/scripts/seed.js
-const DEMO_EMAIL = import.meta.env.VITE_DEMO_EMAIL || "demo@scoop.demo";
-const DEMO_PASSWORD = import.meta.env.VITE_DEMO_PASSWORD || "ScoopDemo2026";
+const DEMO_EMAIL = import.meta.env.VITE_DEMO_EMAIL || "demo@frontrow.demo";
+const DEMO_PASSWORD = import.meta.env.VITE_DEMO_PASSWORD || "FrontRowDemo2026";
 
 const LoginPage = () => {
   const [loginError, setLoginError] = useState("");
@@ -36,11 +36,11 @@ const LoginPage = () => {
       <div className="sm:mx-auto sm:w-full sm:max-w-sm">
         <img
           className="mx-auto h-24"
-          src={ScoopLogo}
-          alt="Scoop Cinemas Logo"
+          src={Logo}
+          alt="Front Row"
         />
         <h2 className="mt-2 text-center text-2xl/9 font-bold tracking-tight text-white">
-          Scoop Cinemas
+          Front Row
         </h2>
       </div>
 

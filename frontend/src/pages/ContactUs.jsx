@@ -346,7 +346,7 @@ const ContactUsPage = () => {
             </h2>
             <p className="text-white">
               <FontAwesomeIcon icon={faPhone} /> 011 234 5678 <br />
-              <FontAwesomeIcon icon={faEnvelope} /> marketing@scoop.demo
+              <FontAwesomeIcon icon={faEnvelope} /> marketing@frontrow.demo
             </p>
           </div>
 
@@ -365,7 +365,7 @@ const ContactUsPage = () => {
             <p className="text-white">
               Open: 9:00 AM - 6:00 PM (Monday - Friday) <br />
               <FontAwesomeIcon icon={faPhone} /> 011 234 5678 <br />
-              <FontAwesomeIcon icon={faEnvelope} /> help@scoop.demo
+              <FontAwesomeIcon icon={faEnvelope} /> help@frontrow.demo
             </p>
           </div>
         </div>

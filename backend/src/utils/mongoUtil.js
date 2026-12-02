@@ -12,7 +12,7 @@ const connectDB = async (uri) => {
             }
         });
         await client.connect();
-        _db = client.db('scoopCinema');
+        _db = client.db('frontrow');
         console.log('Connected to MongoDB');
     } catch (err) {
         console.error('Failed to connect to MongoDB', err);

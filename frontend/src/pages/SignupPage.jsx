@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import ScoopLogo from "../assets/Logo/Logo.png";
+import Logo from "../assets/Logo/Logo.svg";
 import { registerUser } from "../utils/apiService";
 import { useNavigate, Link } from "react-router-dom";
 import Button from "../components/Button";
@@ -32,11 +32,11 @@ const SignupPage = () => {
       <div className="sm:mx-auto sm:w-full sm:max-w-sm">
         <img
           className="mx-auto h-24"
-          src={ScoopLogo}
-          alt="Scoop Cinemas Logo"
+          src={Logo}
+          alt="Front Row"
         />
         <h2 className="mt-2 text-center text-2xl/9 font-bold tracking-tight text-white">
-          Scoop Cinemas
+          Front Row
         </h2>
       </div>
 

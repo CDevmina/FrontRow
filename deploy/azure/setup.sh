@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# One-time Azure setup for the Scoop demo. Safe to re-run.
+# One-time Azure setup for the Front Row demo. Safe to re-run.
 #
 # Creates (or updates):
 #   - resource group + Container Apps environment (shared with Tapiro)
-#   - Container App scoop-api (public, scales to zero, max 1 replica so
+#   - Container App frontrow-api (public, scales to zero, max 1 replica so
 #     Socket.io rooms stay on one instance)
-#   - Static Web App (Free): scoop-web
+#   - Static Web App (Free): frontrow-web
 #   - a federated credential so GitHub Actions on main can deploy
 #
 # Needs: az CLI logged in (az login), and these exported in your shell.
 # Nothing here is written to disk.
-#   MONGO_URI    Atlas connection string ending in /scoopCinema
+#   MONGO_URI    Atlas connection string ending in /frontrow
 #   REDIS_URL    rediss://... from Upstash
 #   JWT_SECRET   any long random string (openssl rand -hex 32)
 # Optional:
@@ -24,7 +24,7 @@ RG="${RG:-rg-portfolio}"
 LOCATION="${LOCATION:-southeastasia}"
 SWA_LOCATION="${SWA_LOCATION:-eastasia}"
 ENV_NAME="${ENV_NAME:-cae-portfolio}"
-REPO="${REPO:-CDevmina/Scoop}"
+REPO="${REPO:-CDevmina/FrontRow}"
 BRANCH="${BRANCH:-main}"
 PLACEHOLDER_IMAGE="mcr.microsoft.com/k8se/quickstart:latest"
 
@@ -43,19 +43,19 @@ if ! az containerapp env show -n "$ENV_NAME" -g "$RG" -o none 2>/dev/null; then
 fi
 
 echo "== Static Web App"
-az staticwebapp show -n scoop-web -g "$RG" -o none 2>/dev/null ||
-  az staticwebapp create -n scoop-web -g "$RG" -l "$SWA_LOCATION" --sku Free -o none
-WEB_HOST="$(az staticwebapp show -n scoop-web -g "$RG" --query defaultHostname -o tsv)"
+az staticwebapp show -n frontrow-web -g "$RG" -o none 2>/dev/null ||
+  az staticwebapp create -n frontrow-web -g "$RG" -l "$SWA_LOCATION" --sku Free -o none
+WEB_HOST="$(az staticwebapp show -n frontrow-web -g "$RG" --query defaultHostname -o tsv)"
 
-echo "== scoop-api"
+echo "== frontrow-api"
 SECRETS="mongo-uri=$MONGO_URI redis-url=$REDIS_URL jwt-secret=$JWT_SECRET"
 ENVVARS="NODE_ENV=production NODE_PORT=5001 MONGO_URI=secretref:mongo-uri REDIS_URL=secretref:redis-url \
   JWT_SECRET=secretref:jwt-secret FRONTEND_URL=https://$WEB_HOST DEMO_MODE=true"
-if az containerapp show -n scoop-api -g "$RG" -o none 2>/dev/null; then
+if az containerapp show -n frontrow-api -g "$RG" -o none 2>/dev/null; then
   # shellcheck disable=SC2086
-  az containerapp secret set -n scoop-api -g "$RG" --secrets $SECRETS -o none
+  az containerapp secret set -n frontrow-api -g "$RG" --secrets $SECRETS -o none
   # shellcheck disable=SC2086
-  az containerapp update -n scoop-api -g "$RG" --set-env-vars $ENVVARS -o none
+  az containerapp update -n frontrow-api -g "$RG" --set-env-vars $ENVVARS -o none
 else
   registry_args=()
   if [ -n "${GHCR_TOKEN:-}" ]; then
@@ -63,12 +63,12 @@ else
   fi
   # Starts with a placeholder image. The deploy workflow swaps in the real one.
   # shellcheck disable=SC2086
-  az containerapp create -n scoop-api -g "$RG" --environment "$ENV_NAME" \
+  az containerapp create -n frontrow-api -g "$RG" --environment "$ENV_NAME" \
     --image "$PLACEHOLDER_IMAGE" --target-port 5001 --ingress external \
     --cpu 0.25 --memory 0.5Gi --min-replicas 0 --max-replicas 1 \
     --secrets $SECRETS --env-vars $ENVVARS "${registry_args[@]}" -o none
 fi
-API_FQDN="$(az containerapp show -n scoop-api -g "$RG" --query properties.configuration.ingress.fqdn -o tsv)"
+API_FQDN="$(az containerapp show -n frontrow-api -g "$RG" --query properties.configuration.ingress.fqdn -o tsv)"
 
 echo "== GitHub Actions login (OIDC)"
 APP_NAME="github-deploy-portfolio"
@@ -101,7 +101,7 @@ Variables:
   VITE_API_URL=https://$API_FQDN
 
 Secrets:
-  SWA_TOKEN=\$(az staticwebapp secrets list -n scoop-web -g $RG --query properties.apiKey -o tsv)
+  SWA_TOKEN=\$(az staticwebapp secrets list -n frontrow-web -g $RG --query properties.apiKey -o tsv)
   MONGO_URI (same value as above)
 
 Site: https://$WEB_HOST

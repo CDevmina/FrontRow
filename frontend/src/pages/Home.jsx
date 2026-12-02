@@ -81,7 +81,7 @@ export default function Home() {
 
         <div className="relative z-10 flex flex-col justify-center h-full p-8 md:p-16 max-w-5xl">
           <h1 className="text-4xl md:text-6xl font-extrabold mb-3 drop-shadow-md">
-            SCOOP CINEMA
+            FRONT ROW
           </h1>
           <p className="max-w-xl text-base md:text-xl drop-shadow-md mb-6">
             Immerse yourself in unforgettable cinematic journeys.

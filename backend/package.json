@@ -1,5 +1,5 @@
 {
-  "name": "movie-booking-api",
+  "name": "frontrow-api",
   "version": "1.0.0",
   "description": "API for managing a movie booking application, including user and admin functionalities.",
   "main": "index.js",

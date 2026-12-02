@@ -8,8 +8,8 @@
  *   MONGO_URI        Mongo connection string (required)
  *   PUBLIC_API_URL   Public URL of this API, used for banner image links
  *                    (default http://localhost:5001)
- *   DEMO_EMAIL       default demo@scoop.demo
- *   DEMO_PASSWORD    default ScoopDemo2026
+ *   DEMO_EMAIL       default demo@frontrow.demo
+ *   DEMO_PASSWORD    default FrontRowDemo2026
  *   SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD
  *                    optional. Creates or updates an admin account.
  */
@@ -17,10 +17,10 @@
 const { MongoClient, ObjectId } = require('mongodb');
 const bcryptjs = require('bcryptjs');
 
-const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/scoopCinema';
+const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/frontrow';
 const PUBLIC_API_URL = (process.env.PUBLIC_API_URL || 'http://localhost:5001').replace(/\/$/, '');
-const DEMO_EMAIL = process.env.DEMO_EMAIL || 'demo@scoop.demo';
-const DEMO_PASSWORD = process.env.DEMO_PASSWORD || 'ScoopDemo2026';
+const DEMO_EMAIL = process.env.DEMO_EMAIL || 'demo@frontrow.demo';
+const DEMO_PASSWORD = process.env.DEMO_PASSWORD || 'FrontRowDemo2026';
 
 const banner = (file) => `${PUBLIC_API_URL}/assets/Movies/${file}`;
 
@@ -129,7 +129,7 @@ async function upsertUser(db, { email, password, firstName, lastName, isAdmin, i
 async function main() {
   const client = new MongoClient(MONGO_URI);
   await client.connect();
-  const db = client.db('scoopCinema');
+  const db = client.db('frontrow');
 
   const oldIds = (await db.collection('movies').find({ seed: true }, { projection: { _id: 1 } }).toArray())
     .map((m) => m._id);
@@ -155,7 +155,7 @@ async function main() {
     await upsertUser(db, {
       email: process.env.SEED_ADMIN_EMAIL,
       password: process.env.SEED_ADMIN_PASSWORD,
-      firstName: 'Scoop',
+      firstName: 'Front Row',
       lastName: 'Admin',
       isAdmin: true,
       isDemo: false,

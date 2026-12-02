@@ -14,7 +14,7 @@ export default function TermsModal({ onAgree, onDisagree }) {
             id="modal-title"
             className="text-xl font-semibold text-gray-900 dark:text-white"
           >
-            Scoop Cinemas Terms and Conditions
+            Front Row Terms and Conditions
           </h3>
           <button
             type="button"
@@ -56,7 +56,7 @@ export default function TermsModal({ onAgree, onDisagree }) {
               will be accepted.
             </li>
             <li>
-              Scoop Cinemas reserves the right to not screen a movie due to
+              Front Row reserves the right to not screen a movie due to
               unavoidable circumstances. In such cases, refunds will be made to
               valid ticket holders.
             </li>
@@ -74,16 +74,8 @@ export default function TermsModal({ onAgree, onDisagree }) {
             </li>
           </ul>
           <p className="text-base leading-relaxed dark:text-red-500">
-            Please read our full terms and conditions{" "}
-            <a
-              href="https://www.scoopcinemas.com/terms-and-conditions"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline"
-            >
-              here
-            </a>
-            .
+            Front Row is a demo site. No real tickets are sold and no money
+            changes hands.
           </p>
         </main>
 

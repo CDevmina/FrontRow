@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import { useState, useEffect, useContext } from "react";
 import { useNavigate } from "react-router-dom";
-import ScoopLogo from "../assets/Logo/Logo.png";
+import Logo from "../assets/Logo/Logo.svg";
 import { updateUserProfile } from "../utils/apiService";
 import AuthContext from "../context/AuthContext";
 import LoadingScreen from "../components/LoadingScreen";
@@ -71,8 +71,8 @@ export default function UpdateProfile() {
       <div className="sm:mx-auto sm:w-full sm:max-w-sm">
         <img
           className="mx-auto h-[140px] w-auto"
-          src={ScoopLogo}
-          alt="Scoop Cinemas Logo"
+          src={Logo}
+          alt="Front Row"
         />
         <h2 className="mt-3 text-center text-3xl/9 font-bold tracking-wide text-white">
           Update Profile

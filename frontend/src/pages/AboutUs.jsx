@@ -29,12 +29,12 @@ const HeroSection = () => {
 const AboutSection = () => {
   return (
     <section className={styles.aboutSection}>
-      <h2 className={styles.sectionTitle}>About Scoop Cinema</h2>
+      <h2 className={styles.sectionTitle}>About Front Row</h2>
       <p className={styles.sectionText}>
-        Welcome to Scoop Cinema, where storytelling comes to life. Founded with
+        Welcome to Front Row, where storytelling comes to life. Founded with
         a passion for creating exceptional experiences, we are committed to
         redefining entertainment by connecting people through the magic of
-        cinema. At Scoop Cinema, we believe every story has the power to
+        cinema. At Front Row, we believe every story has the power to
         inspire, engage, and transform. With state-of-the-art technology,
         immersive environments, and a dedication to quality, we provide
         unforgettable moments for movie enthusiasts of all ages. From
