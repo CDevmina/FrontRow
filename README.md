@@ -1,12 +1,12 @@
-# Scoop
+# Front Row
 
 A movie booking site where seat picks show up live for everyone looking at the same showtime.
 
 **Live demo:** LIVE_URL_PENDING
 
-Log in with `demo@scoop.demo` / `ScoopDemo2026`, or press "Log in as demo user" on the login page. Payments run in demo mode, so no money changes hands. Demo data resets every night.
+Log in with `demo@frontrow.demo` / `FrontRowDemo2026`, or press "Log in as demo user" on the login page. Payments run in demo mode, so no money changes hands. Demo data resets every night.
 
-![Booking a ticket on Scoop](docs/scoop-flow.gif)
+![Booking a ticket on Front Row](docs/frontrow-flow.gif)
 
 ## How it works
 
@@ -30,7 +30,7 @@ When you pick seats, the API locks them in Redis for 15 minutes and sends a Sock
 You need Docker.
 
 ```bash
-git clone https://github.com/CDevmina/Scoop.git && cd Scoop
+git clone https://github.com/CDevmina/FrontRow.git && cd FrontRow
 cp .env.example .env   # set JWT_SECRET and REDIS_PASSWORD
 docker compose up --build
 ```

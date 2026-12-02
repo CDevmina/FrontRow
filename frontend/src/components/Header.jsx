@@ -11,7 +11,7 @@ import {
   FaBars,
   FaTimes,
 } from "react-icons/fa";
-import Logo from "../assets/Logo/Logo.png";
+import Logo from "../assets/Logo/Logo.svg";
 import AuthContext from "../context/AuthContext";
 
 const Header = () => {
@@ -65,7 +65,7 @@ const Header = () => {
       <nav className="hidden md:flex w-full justify-between items-center">
         {/* Logo */}
         <div className="flex items-center">
-          <img src={Logo} alt="Logo" className="h-12 w-auto" />
+          <img src={Logo} alt="Front Row" className="h-12 w-auto" />
         </div>
 
         {/* Navigation Links */}
@@ -192,7 +192,7 @@ const Header = () => {
       <div className="md:hidden flex w-full items-center justify-between relative">
         {/* Logo */}
         <div className="flex items-center">
-          <img src={Logo} alt="Logo" className="h-12 w-auto" />
+          <img src={Logo} alt="Front Row" className="h-12 w-auto" />
         </div>
 
         {/* Mobile Menu Toggle */}

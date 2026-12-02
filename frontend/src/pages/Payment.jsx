@@ -489,7 +489,7 @@ const Payment = () => {
                   image:
                     "https://logos-download.com/wp-content/uploads/2016/03/PayPal_Logo_2014.png",
                 },
-                { name: "Scoop Privilege" },
+                { name: "Front Row Privilege" },
               ].map((option) => (
                 <div
                   key={option.name}

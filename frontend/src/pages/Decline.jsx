@@ -41,7 +41,7 @@ function App() {
           Try Again
         </button>
         <p className="text-base text-gray-400 mt-6">
-          Need help? Contact Scoop Cinemas on
+          Need help? Contact Front Row on
           <span className="font-medium text-gray-100">
             {" "}
             011 234 5678{" "}

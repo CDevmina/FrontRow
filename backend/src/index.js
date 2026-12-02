@@ -16,7 +16,7 @@ if (!process.env.JWT_SECRET) {
 }
 
 var serverPort = process.env.NODE_PORT || 5001;
-const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/scoopCinema';
+const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/frontrow';
 
 // swaggerRouter configuration
 var options = {

@@ -21,7 +21,7 @@ services:
     ports:
       - "5001:5001"
     environment:
-      - MONGO_URI=${MONGO_URI:-mongodb://mongodb:27017/scoopCinema}
+      - MONGO_URI=${MONGO_URI:-mongodb://mongodb:27017/frontrow}
       - NODE_PORT=${NODE_PORT:-5001}
       - JWT_SECRET=${JWT_SECRET:?set JWT_SECRET in .env}
       - NODE_ENV=${NODE_ENV:-development}

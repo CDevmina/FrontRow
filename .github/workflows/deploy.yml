@@ -23,7 +23,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  IMAGE: ghcr.io/cdevmina/scoop-api
+  IMAGE: ghcr.io/cdevmina/frontrow-api
 
 jobs:
   api:
@@ -55,7 +55,7 @@ jobs:
       - name: Roll out new image
         run: |
           az config set extension.use_dynamic_install=yes_without_prompt
-          az containerapp update -n scoop-api -g "${{ vars.AZURE_RESOURCE_GROUP }}" --image "$IMAGE:$GITHUB_SHA" -o none
+          az containerapp update -n frontrow-api -g "${{ vars.AZURE_RESOURCE_GROUP }}" --image "$IMAGE:$GITHUB_SHA" -o none
 
   frontend:
     if: github.event_name != 'schedule'

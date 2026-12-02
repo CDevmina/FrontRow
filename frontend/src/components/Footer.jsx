@@ -9,7 +9,7 @@ import {
   FaQuestionCircle,
   FaInfoCircle,
 } from "react-icons/fa";
-import Logo from "../assets/Logo/Logo.png";
+import Logo from "../assets/Logo/Logo.svg";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
@@ -40,8 +40,8 @@ const Footer = () => {
         <div className="grid grid-cols-2 gap-y-8 gap-x-16 border-b border-gray-700 pb-8">
           {/* LEFT COLUMN: Logo, About, Contacts, Address */}
           <div>
-            <img src={Logo} alt="Logo" className="h-12 w-auto" />
-            <h3 className="text-xl font-bold mt-2">SCOOP CINEMA</h3>
+            <img src={Logo} alt="Front Row" className="h-12 w-auto" />
+            <h3 className="text-xl font-bold mt-2">FRONT ROW</h3>
 
             <h4 className="text-lg font-bold mt-4 mb-2">About Us</h4>
             <p className="text-sm flex items-center gap-2">
@@ -54,7 +54,7 @@ const Footer = () => {
               <FaPhone className="text-xl" /> 011 234 5678
             </p>
             <a
-              href="mailto:hello@scoop.demo"
+              href="mailto:hello@frontrow.demo"
               className="
                 mt-2 text-sm flex items-center gap-2
                 transition-colors duration-200
@@ -62,7 +62,7 @@ const Footer = () => {
               "
             >
               <FaEnvelope className={`text-xl ${hoverIcon}`} />
-              hello@scoop.demo
+              hello@frontrow.demo
             </a>
 
             <h4 className="text-lg font-bold mt-4 mb-2">Office Address</h4>
@@ -151,7 +151,7 @@ const Footer = () => {
 
         {/* Mobile Bottom Section */}
         <div className="flex flex-col sm:flex-row justify-between items-center mt-8 text-sm text-gray-400">
-         <p>© Scoop Cinema, Inc, 2025.</p>
+         <p>© Front Row, Inc, 2025.</p>
           <div className="flex space-x-4 mt-2 sm:mt-0">
             <a
               href="#"
@@ -182,8 +182,8 @@ const Footer = () => {
           {/* Column 1: Logo & Newsletter */}
           <div>
             <div className="flex items-center space-x-2 mb-6">
-              <img src={Logo} alt="Logo" className="h-16 w-auto" />
-              <h3 className="text-2xl font-bold">SCOOP CINEMA</h3>
+              <img src={Logo} alt="Front Row" className="h-16 w-auto" />
+              <h3 className="text-2xl font-bold">FRONT ROW</h3>
             </div>
             <h3 className="mt-4 text-lg font-semibold">Join our newsletter</h3>
             <div className={`mt-3 flex ${borderInput}`}>
@@ -220,11 +220,11 @@ const Footer = () => {
                 <FaPhone className="text-xl" /> 011 234 5678
               </p>
               <a
-                href="mailto:hello@scoop.demo"
+                href="mailto:hello@frontrow.demo"
                 className="mt-2 text-sm flex items-center gap-2 transition-colors duration-200 hover:text-gray-400"
               >
                 <FaEnvelope className={`text-xl ${hoverIcon}`} />
-                hello@scoop.demo
+                hello@frontrow.demo
               </a>
             </div>
             <div>
@@ -294,7 +294,7 @@ const Footer = () => {
 
         {/* Bottom (Desktop) */}
         <div className="flex flex-row justify-between items-center mt-8 text-sm text-gray-400">
-          <p>© Scoop Cinema, Inc, 2025.</p>
+          <p>© Front Row, Inc, 2025.</p>
           <div className="flex space-x-4">
             <a
               href="#"
