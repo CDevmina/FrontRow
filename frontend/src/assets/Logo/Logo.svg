@@ -1,22 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140" role="img" aria-label="Front Row">
-  <!-- Three cinema seats, the middle one highlighted: the seat you picked in the front row -->
-  <g fill="#f5f0e8">
-    <path d="M38 22h28a6 6 0 0 1 6 6v22H32V28a6 6 0 0 1 6-6z"/>
-    <rect x="28" y="50" width="48" height="12" rx="4"/>
-    <rect x="34" y="62" width="6" height="10" rx="2"/>
-    <rect x="64" y="62" width="6" height="10" rx="2"/>
-    <path d="M134 22h28a6 6 0 0 1 6 6v22h-40V28a6 6 0 0 1 6-6z"/>
-    <rect x="124" y="50" width="48" height="12" rx="4"/>
-    <rect x="130" y="62" width="6" height="10" rx="2"/>
-    <rect x="160" y="62" width="6" height="10" rx="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Front Row">
+  <!-- The screen's glow over one lit seat in a dark row -->
+  <rect width="64" height="64" rx="16" fill="#160b17"/>
+  <path d="M12 21 Q32 9 52 21" fill="none" stroke="#f5b841" stroke-width="3.5" stroke-linecap="round"/>
+  <g fill="#3d2541">
+    <path d="M3 33a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v8H3z"/>
+    <rect x="1" y="40" width="18" height="6" rx="3"/>
+    <path d="M47 33a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v8H47z"/>
+    <rect x="45" y="40" width="18" height="6" rx="3"/>
   </g>
-  <g fill="#e0483e">
-    <path d="M86 14h28a6 6 0 0 1 6 6v30H80V20a6 6 0 0 1 6-6z"/>
-    <rect x="76" y="50" width="48" height="12" rx="4"/>
-    <rect x="82" y="62" width="6" height="10" rx="2"/>
-    <rect x="112" y="62" width="6" height="10" rx="2"/>
+  <g fill="#f5b841">
+    <path d="M24 30a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v10H24z"/>
+    <rect x="20" y="39" width="24" height="7" rx="3.5"/>
+    <rect x="23" y="45" width="4" height="7" rx="2"/>
+    <rect x="37" y="45" width="4" height="7" rx="2"/>
   </g>
-  <text x="100" y="118" text-anchor="middle" fill="#f5f0e8"
-        font-family="'Bebas Neue', Impact, 'Arial Narrow', sans-serif"
-        font-size="40" font-weight="700" textLength="176" lengthAdjust="spacingAndGlyphs">FRONT ROW</text>
 </svg>
