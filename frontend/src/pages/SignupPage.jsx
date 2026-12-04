@@ -35,7 +35,7 @@ const SignupPage = () => {
           src={Logo}
           alt="Front Row"
         />
-        <h2 className="mt-2 text-center text-2xl/9 font-bold tracking-tight text-white">
+        <h2 className="mt-2 text-center text-2xl/9 font-bold tracking-tight text-paper">
           Front Row
         </h2>
       </div>
@@ -50,7 +50,7 @@ const SignupPage = () => {
             <div>
               <label
                 htmlFor="firstName"
-                className="block text-sm/6 font-medium text-white"
+                className="block text-sm/6 font-medium text-paper"
               >
                 First Name
               </label>
@@ -63,10 +63,10 @@ const SignupPage = () => {
                   name="firstName"
                   id="firstName"
                   autoComplete="given-name"
-                  className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-secondary sm:text-sm/6"
+                  className="field"
                 />
                 {errors.firstName && (
-                  <p className="text-red-500 text-sm mt-1">
+                  <p className="text-rose-400 text-sm mt-1">
                     {errors.firstName.message}
                   </p>
                 )}
@@ -75,7 +75,7 @@ const SignupPage = () => {
             <div>
               <label
                 htmlFor="lastName"
-                className="block text-sm/6 font-medium text-white"
+                className="block text-sm/6 font-medium text-paper"
               >
                 Last Name
               </label>
@@ -88,10 +88,10 @@ const SignupPage = () => {
                   name="lastName"
                   id="lastName"
                   autoComplete="family-name"
-                  className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-secondary sm:text-sm/6"
+                  className="field"
                 />
                 {errors.lastName && (
-                  <p className="text-red-500 text-sm mt-1">
+                  <p className="text-rose-400 text-sm mt-1">
                     {errors.lastName.message}
                   </p>
                 )}
@@ -101,7 +101,7 @@ const SignupPage = () => {
           <div>
             <label
               htmlFor="email"
-              className="block text-sm/6 font-medium text-white"
+              className="block text-sm/6 font-medium text-paper"
             >
               Email
             </label>
@@ -118,10 +118,10 @@ const SignupPage = () => {
                 name="email"
                 id="email"
                 autoComplete="email"
-                className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-secondary sm:text-sm/6"
+                className="field"
               />
               {errors.email && (
-                <p className="text-red-500 text-sm mt-1">
+                <p className="text-rose-400 text-sm mt-1">
                   {errors.email.message}
                 </p>
               )}
@@ -130,7 +130,7 @@ const SignupPage = () => {
           <div>
             <label
               htmlFor="phone"
-              className="block text-sm/6 font-medium text-white"
+              className="block text-sm/6 font-medium text-paper"
             >
               Phone Number
             </label>
@@ -147,10 +147,10 @@ const SignupPage = () => {
                 name="phone"
                 id="phone"
                 autoComplete="tel"
-                className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-secondary sm:text-sm/6"
+                className="field"
               />
               {errors.phone && (
-                <p className="text-red-500 text-sm mt-1">
+                <p className="text-rose-400 text-sm mt-1">
                   {errors.phone.message}
                 </p>
               )}
@@ -159,7 +159,7 @@ const SignupPage = () => {
           <div>
             <label
               htmlFor="password"
-              className="block text-sm/6 font-medium text-white"
+              className="block text-sm/6 font-medium text-paper"
             >
               Password
             </label>
@@ -176,10 +176,10 @@ const SignupPage = () => {
                 name="password"
                 id="password"
                 autoComplete="new-password"
-                className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-secondary sm:text-sm/6"
+                className="field"
               />
               {errors.password && (
-                <p className="text-red-500 text-sm mt-1">
+                <p className="text-rose-400 text-sm mt-1">
                   {errors.password.message}
                 </p>
               )}
@@ -188,7 +188,7 @@ const SignupPage = () => {
           <div>
             <label
               htmlFor="confirmPassword"
-              className="block text-sm/6 font-medium text-white"
+              className="block text-sm/6 font-medium text-paper"
             >
               Confirm Password
             </label>
@@ -203,10 +203,10 @@ const SignupPage = () => {
                 name="confirmPassword"
                 id="confirmPassword"
                 autoComplete="new-password"
-                className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-secondary sm:text-sm/6"
+                className="field"
               />
               {errors.confirmPassword && (
-                <p className="text-red-500 text-sm mt-1">
+                <p className="text-rose-400 text-sm mt-1">
                   {errors.confirmPassword.message}
                 </p>
               )}
@@ -218,7 +218,7 @@ const SignupPage = () => {
             <div className="flex items-center justify-center space-x-2 p-4 mb-4 rounded-md bg-red-100 border border-red-400">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                className="h-5 w-5 text-red-400"
+                className="h-5 w-5 text-rose-400"
                 viewBox="0 0 20 20"
                 fill="currentColor"
               >
@@ -245,11 +245,11 @@ const SignupPage = () => {
           </div>
         </form>
 
-        <p className="mt-10 text-center text-sm/6 text-gray-500">
+        <p className="mt-10 text-center text-sm/6 text-paper/50">
           Already have an account?
           <Link
             to="/login"
-            className="font-semibold text-secondary hover:text-red-500"
+            className="font-semibold text-amber-400 hover:text-amber-300"
           >
             {" "}
             Login

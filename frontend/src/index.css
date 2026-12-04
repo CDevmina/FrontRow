@@ -1,19 +1,60 @@
-@import '@fontsource/bebas-neue';
-@import '@fontsource/roboto';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-heading;
+    letter-spacing: 0.01em;
+  }
+
+  body {
+    @apply bg-velvet-900 font-sans text-paper antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme("colors.amber.400");
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: theme("colors.amber.400");
+    color: theme("colors.velvet.900");
+  }
 }
 
-body {
-    @apply font-sans text-white bg-primary;
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-sm font-bold text-velvet-900 transition hover:bg-amber-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-paper/25 px-6 py-3 text-sm font-semibold text-paper transition hover:border-paper/60 hover:bg-paper/5 active:scale-[0.98];
+  }
+  .field {
+    @apply block w-full rounded-xl border border-velvet-600 bg-velvet-800 px-4 py-3 text-paper outline-none transition placeholder:text-paper/35 focus:border-amber-400;
+  }
+  /* Soft film grain over large photos */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

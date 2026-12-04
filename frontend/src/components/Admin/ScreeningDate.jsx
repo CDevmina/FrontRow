@@ -5,7 +5,7 @@ import "react-datepicker/dist/react-datepicker.css";
 const ScreeningDate = ({ label, selectedDate, onDateChange }) => {
   return (
     <div className="pb-4">
-      <label className="block text-sm font-medium text-white">
+      <label className="block text-sm font-medium text-paper">
         {label}
       </label>
       <DatePicker

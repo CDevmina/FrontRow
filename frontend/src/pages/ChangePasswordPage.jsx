@@ -23,7 +23,7 @@ const ChangePasswordPage = () => {
   return (
     <div className="flex min-h-full h-screen flex-col justify-center px-6 py-12 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-sm">
-        <h2 className="mt-10 text-center text-2xl/9 font-bold tracking-tight text-white">
+        <h2 className="mt-10 text-center text-2xl/9 font-bold tracking-tight text-paper">
           Change Password
         </h2>
       </div>
@@ -37,7 +37,7 @@ const ChangePasswordPage = () => {
           <div>
             <label
               htmlFor="oldPassword"
-              className="block text-sm/6 font-medium text-white"
+              className="block text-sm/6 font-medium text-paper"
             >
               Old Password
             </label>
@@ -50,10 +50,10 @@ const ChangePasswordPage = () => {
                 name="oldPassword"
                 id="oldPassword"
                 autoComplete="current-password"
-                className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-secondary sm:text-sm/6"
+                className="field"
               />
               {errors.oldPassword && (
-                <p className="text-red-500 text-sm mt-1">
+                <p className="text-rose-400 text-sm mt-1">
                   {errors.oldPassword.message}
                 </p>
               )}
@@ -63,7 +63,7 @@ const ChangePasswordPage = () => {
           <div>
             <label
               htmlFor="newPassword"
-              className="block text-sm/6 font-medium text-white"
+              className="block text-sm/6 font-medium text-paper"
             >
               New Password
             </label>
@@ -80,10 +80,10 @@ const ChangePasswordPage = () => {
                 name="newPassword"
                 id="newPassword"
                 autoComplete="new-password"
-                className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-secondary sm:text-sm/6"
+                className="field"
               />
               {errors.newPassword && (
-                <p className="text-red-500 text-sm mt-1">
+                <p className="text-rose-400 text-sm mt-1">
                   {errors.newPassword.message}
                 </p>
               )}

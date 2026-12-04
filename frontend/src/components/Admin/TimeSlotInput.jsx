@@ -5,7 +5,7 @@ import "react-datepicker/dist/react-datepicker.css";
 function TimeSlotInput({ timeSlots, handleTimeChange, handleDeleteTimeSlot, handleAddTimeSlot }) {
   return (
     <div>
-      <label htmlFor="timeSlots" className="block text-sm font-medium text-white pb-2">
+      <label htmlFor="timeSlots" className="block text-sm font-medium text-paper pb-2">
         Screening Time Slots
       </label>
       {timeSlots.map((slot, index) => (
@@ -21,7 +21,7 @@ function TimeSlotInput({ timeSlots, handleTimeChange, handleDeleteTimeSlot, hand
           <button
             type="button"
             onClick={() => handleDeleteTimeSlot(index)}
-            className="bg-red-600 text-white py-1 px-4 rounded-md hover:scale-105 hover:bg-red-800"
+            className="bg-amber-400 text-velvet-900 py-1 px-4 rounded-md hover:scale-105 hover:bg-amber-300"
           >
             Delete
           </button>
@@ -30,7 +30,7 @@ function TimeSlotInput({ timeSlots, handleTimeChange, handleDeleteTimeSlot, hand
       <button
         type="button"
         onClick={handleAddTimeSlot}
-        className="bg-green-600 text-white py-1 px-4 rounded-md hover:scale-105 hover:bg-green-800"
+        className="bg-green-600 text-paper py-1 px-4 rounded-md hover:scale-105 hover:bg-green-800"
       >
         Add Time Slot
       </button>

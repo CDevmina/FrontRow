@@ -1,158 +1,139 @@
-import Breadcrumb from "../components/Breadcrumb";
-import Button from "../components/Button";
-import styles from "./CSS/AboutUs.module.css";
-
-// Images for Hero Section
+import { Link } from "react-router-dom";
+import { motion } from "motion/react";
 import heroImage from "../assets/images/AboutUs/5.jpg";
 
-// Images for Branches Section
-import sydneyImage from "../assets/images/AboutUs/1.jpg";
-import teatroImage from "../assets/images/AboutUs/2.jpg";
-import granTeatreImage from "../assets/images/AboutUs/4.jpg";
-import palaisImage from "../assets/images/AboutUs/3.jpg";
+const ease = [0.22, 1, 0.36, 1];
 
+// What happens to one seat, in order. Each step names the piece of the
+// stack that does the work.
+const lifecycle = [
+  {
+    title: "You open a showtime",
+    body: "The browser joins a Socket.IO room for that showtime, so it hears about every seat change from now on.",
+    tech: "socket.io  join-showtime",
+  },
+  {
+    title: "You tap a seat",
+    body: "A booking session is written to Redis with a 15 minute expiry, and the seat is broadcast as held to everyone else in the room.",
+    tech: "Redis  EX 900",
+  },
+  {
+    title: "Someone else taps it too",
+    body: "They can't. Their map already shows it as held, and the API checks the session before it takes a booking.",
+    tech: "seats-locked",
+  },
+  {
+    title: "You pay",
+    body: "PayPal's sandbox confirms the payment, the booking is saved to MongoDB, and the seat turns sold on every open map.",
+    tech: "MongoDB  seats-booked",
+  },
+  {
+    title: "Or you walk away",
+    body: "The Redis key runs out after 15 minutes and the seat goes back on sale without anyone cleaning up.",
+    tech: "seats-unlocked",
+  },
+];
 
-// ========================
-// 1) Hero Section
-// ========================
-const HeroSection = () => {
+const stack = [
+  ["React 18 + Vite", "Pages, the seat map and the booking flow"],
+  ["Tailwind CSS + Motion", "Styling and the animations on this site"],
+  ["Express + OpenAPI", "REST API, described in openapi.yaml"],
+  ["Socket.IO", "Live seat holds, releases and sales"],
+  ["Redis", "Booking sessions that expire on their own"],
+  ["MongoDB", "Films, showtimes, users and bookings"],
+  ["JWT", "Login sessions for the API"],
+  ["PayPal sandbox", "Checkout without real money"],
+];
+
+export default function AboutUs() {
   return (
-    <div className={styles.heroSection}>
-      <img src={heroImage} alt="Cinema Overview" className={styles.heroImage} />
+    <div>
+      <section className="grain relative -mt-20 h-[60vh] min-h-[420px] overflow-hidden md:-mt-24">
+        <img src={heroImage} alt="" className="h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-velvet-900 via-velvet-900/50 to-velvet-950/40" />
+        <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-4 pb-12 md:px-8">
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease }}
+            className="max-w-4xl font-heading text-6xl font-black uppercase leading-[0.9] md:text-8xl"
+          >
+            Two people, one seat, no double booking
+          </motion.h1>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-7xl gap-10 px-4 pt-16 md:px-8 lg:grid-cols-[1fr_1.4fr]">
+        <p className="text-lg leading-relaxed text-paper/80">
+          Front Row is a cinema booking site built to show the hard part of
+          ticketing: lots of people looking at the same seats at the same
+          time. Every open seat map updates live, seats are held while you pay,
+          and holds expire by themselves if you don&apos;t.
+        </p>
+        <p className="leading-relaxed text-paper/60">
+          It runs as a public demo: a demo account, a seeded week of
+          showtimes that resets every night, and deployment to Azure Container
+          Apps and Static Web Apps from GitHub Actions on every push.
+        </p>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pt-20 md:px-8">
+        <h2 className="font-heading text-5xl font-black uppercase md:text-6xl">
+          The life of a seat
+        </h2>
+        <ol className="relative mt-10 space-y-8 border-l border-velvet-600 pl-8">
+          {lifecycle.map((s, i) => (
+            <motion.li
+              key={s.title}
+              initial={{ opacity: 0, x: -16 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5, delay: i * 0.05, ease }}
+              className="relative"
+            >
+              <span className="absolute -left-[41px] top-1 grid h-5 w-5 place-items-center rounded-full border-2 border-amber-400 bg-velvet-900 text-[10px] font-bold text-amber-400">
+                {i + 1}
+              </span>
+              <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-8">
+                <div className="max-w-2xl">
+                  <h3 className="font-sans text-xl font-bold tracking-normal">{s.title}</h3>
+                  <p className="mt-1 leading-relaxed text-paper/65">{s.body}</p>
+                </div>
+                <code className="shrink-0 rounded-lg bg-velvet-800 px-2.5 py-1 font-mono text-xs text-amber-300">
+                  {s.tech}
+                </code>
+              </div>
+            </motion.li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pt-20 md:px-8">
+        <h2 className="font-heading text-5xl font-black uppercase md:text-6xl">
+          What it&apos;s built with
+        </h2>
+        <dl className="mt-8 grid gap-px overflow-hidden rounded-3xl bg-velvet-700 sm:grid-cols-2 lg:grid-cols-4">
+          {stack.map(([name, what]) => (
+            <div key={name} className="bg-velvet-900 p-6">
+              <dt className="font-bold">{name}</dt>
+              <dd className="mt-1 text-sm text-paper/55">{what}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link to="/booking" className="btn-primary">
+            Try a booking
+          </Link>
+          <a
+            href="https://github.com/CDevmina/FrontRow"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-ghost"
+          >
+            Read the code
+          </a>
+        </div>
+      </section>
     </div>
   );
-};
-
-// ========================
-// 2) About Section
-// ========================
-const AboutSection = () => {
-  return (
-    <section className={styles.aboutSection}>
-      <h2 className={styles.sectionTitle}>About Front Row</h2>
-      <p className={styles.sectionText}>
-        Welcome to Front Row, where storytelling comes to life. Founded with
-        a passion for creating exceptional experiences, we are committed to
-        redefining entertainment by connecting people through the magic of
-        cinema. At Front Row, we believe every story has the power to
-        inspire, engage, and transform. With state-of-the-art technology,
-        immersive environments, and a dedication to quality, we provide
-        unforgettable moments for movie enthusiasts of all ages. From
-        blockbuster hits to timeless classics, our theaters are a haven for
-        those who appreciate the art of filmmaking. Join us as we continue to
-        celebrate the magic of stories—one frame at a time.
-      </p>
-    </section>
-  );
-};
-
-// ========================
-// 3) Vision & Mission Section
-// ========================
-const VisionMissionSection = () => {
-  return (
-    <section className={styles.visionMissionSection}>
-      <div className={styles.visionMissionContainer}>
-        <div className={styles.card}>
-          <h3 className={styles.cardTitle}>Vision</h3>
-          <p className={styles.cardText}>
-            To be the most trusted and innovative destination for cinematic
-            storytelling, inspiring audiences and shaping the future of
-            entertainment. We strive to connect people through the universal
-            language of film, fostering creativity and leaving a lasting
-            cultural impact.
-          </p>
-        </div>
-        <div className={styles.card}>
-          <h3 className={styles.cardTitle}>Mission</h3>
-          <p className={styles.cardText}>
-            Our mission is to create extraordinary cinematic experiences that
-            captivate and inspire. Through cutting-edge technology, exceptional
-            service, and a passion for storytelling, we aim to bring communities
-            together and celebrate the power of film.
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-// ========================
-// 4) Branches Section
-// ========================
-const BranchesSection = () => {
-  const branches = [
-    {
-      name: "Sydney Opera House",
-      details: "Digital 2D | Digital 3D | IMAX",
-      url: "https://maps.app.goo.gl/6pB7cLdem5SYEwms9",
-      image: sydneyImage,
-    },
-    {
-      name: "Teatro Colón",
-      details: "Digital 2D | Digital 3D | IMAX",
-      url: "https://maps.app.goo.gl/VCF5Md7GFqWvhK7DA",
-      image: teatroImage,
-    },
-    {
-      name: "Gran Teatre del Liceu",
-      details: "Digital 2D | Dolby Atmos",
-      url: "https://maps.app.goo.gl/B42hpf9kCUBtwWcN6",
-      image: granTeatreImage,
-    },
-    {
-      name: "Palais Garnier",
-      details: "Digital 3D | Dolby Atmos",
-      url: "https://maps.app.goo.gl/DWrpm4YyznDFrbzX9",
-      image: palaisImage,
-    },
-  ];
-
-  return (
-    <section className={styles.branchesSection}>
-      <h2 className={styles.sectionTitle}>Our Branches</h2>
-      <div className={styles.branchesContainer}>
-        {branches.map((branch, index) => (
-          <div key={index} className={styles.branchCard}>
-            <img
-              src={branch.image}
-              alt={branch.name}
-              className={styles.branchImage}
-            />
-            <h3 className={styles.branchTitle}>{branch.name}</h3>
-            <p className={styles.branchDetails}>{branch.details}</p>
-            <Button text="View Location" url={branch.url} />
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-};
-
-// ========================
-// Main AboutUs Component
-// ========================
-const AboutUs = () => {
-  return (
-    <div className={styles.aboutUsContainer}>
-      <div className={styles.contentWrapper}>
-        {/* Breadcrumb stays as its own component */}
-        <Breadcrumb
-          pageTitle="ABOUT US"
-          breadcrumbNav={[
-            { label: "Home", link: "/" },
-            { label: "About Us", current: true },
-          ]}
-        />
-
-        {/* All sections combined here */}
-        <HeroSection />
-        <AboutSection />
-        <VisionMissionSection />
-        <BranchesSection />
-      </div>
-    </div>
-  );
-};
-
-export default AboutUs;
+}

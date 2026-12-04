@@ -1,6 +1,6 @@
 .paymentPage {
   padding: 20px;
-  background-color: #121212;
+  background-color: #160b17;
   min-height: 100vh;
   box-sizing: border-box;
   color: #ffffff;
@@ -15,7 +15,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #1e1e1e;
+  background-color: #211223;
   padding: 10px 15px;
   border-radius: 8px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
@@ -51,8 +51,8 @@
 }
 
 .timer {
-  background-color: #e5090f;
-  color: #ffffff;
+  background-color: #f5b841;
+  color: #160b17;
   font-size: 0.875rem;
   padding: 5px 10px;
   border-radius: 4px;
@@ -63,7 +63,7 @@
 .divider {
   margin: 20px 0;
   border: none;
-  border-top: 1px solid #333333;
+  border-top: 1px solid #2d1a30;
 }
 
 .contentSection {
@@ -74,7 +74,7 @@
 
 .movieCard {
   flex: 0 0 70%;
-  background-color: #1e1e1e;
+  background-color: #211223;
   padding: 20px;
   border-radius: 8px;
   display: flex;
@@ -107,7 +107,7 @@
 
 .purchaseSummary {
   flex: 0 0 30%;
-  background-color: #1e1e1e;
+  background-color: #211223;
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
@@ -144,7 +144,7 @@
 
 .paymentOption {
   flex: 1 1 45%;
-  background-color: #1e1e1e;
+  background-color: #211223;
   padding: 10px;
   text-align: center;
   border-radius: 4px;
@@ -160,8 +160,8 @@
 }
 
 .selected {
-  background-color: #e5090f;
-  color: #ffffff;
+  background-color: #f5b841;
+  color: #160b17;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
   transform: scale(1.02);
 }
@@ -173,7 +173,7 @@
 }
 
 .customClickable:hover {
-  color: #b2070b;
+  color: #e0a02a;
 }
 
 .paymentLogo {
@@ -183,8 +183,8 @@
 }
 
 .customRedButton {
-  background-color: #e5090f;
-  color: #ffffff;
+  background-color: #f5b841;
+  color: #160b17;
   border: none;
   padding: 10px 20px;
   border-radius: 5px;
@@ -196,7 +196,7 @@
 }
 
 .customRedButton:hover {
-  background-color: #b2070b;
+  background-color: #e0a02a;
 }
 
 .customRedButton:focus {
@@ -209,7 +209,7 @@
 }
 
 .customRedLink {
-  color: #e5090f;
+  color: #f5b841;
   text-decoration: none;
   transition: color 0.3s;
 }
@@ -221,7 +221,7 @@
 }
 
 .customRedLink:hover {
-  color: #b2070b;
+  color: #e0a02a;
   text-decoration: underline;
 }
 
@@ -255,13 +255,13 @@
 }
 
 .payNowButton {
-  background-color: #e5090f;
-  color: #ffffff;
+  background-color: #f5b841;
+  color: #160b17;
   border: none;
 }
 
 .payNowButton:hover {
-  background-color: #b2070b;
+  background-color: #e0a02a;
 }
 
 @media (max-width: 1024px) {
@@ -459,14 +459,14 @@
 /* Accessibility Enhancements */
 
 .paymentOption:focus {
-  outline: 2px solid #e5090f;
+  outline: 2px solid #f5b841;
   outline-offset: 2px;
 }
 
 .actionButton:focus,
 .customRedButton:focus,
 button:focus {
-  outline: 2px solid #e5090f;
+  outline: 2px solid #f5b841;
   outline-offset: 2px;
 }
 

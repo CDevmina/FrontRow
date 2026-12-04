@@ -1,324 +1,53 @@
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaPhone,
-  FaTwitter,
-  FaYoutube,
-  FaEnvelope,
-  FaMapMarker,
-  FaQuestionCircle,
-  FaInfoCircle,
-} from "react-icons/fa";
-import Logo from "../assets/Logo/Logo.svg";
 import { Link } from "react-router-dom";
+import { FaGithub } from "react-icons/fa";
+import Logo from "../assets/Logo/Logo.svg";
 
-const Footer = () => {
-  // Shared Tailwind utility strings for hover effects, etc.
-  const mainFooter =
-    "bg-black/30 backdrop-blur-md text-white transition-colors duration-200";
-  const hoverLink =
-    "inline-block hover:scale-105 hover:text-gray-400 transition-transform duration-200 ease-in-out";
-  const hoverIcon =
-    "transition-transform duration-200 ease-in-out hover:scale-105";
-  const hoverInvertBtn =
-    "hover:scale-105 hover:filter hover:invert focus:outline-none active:outline-none appearance-none";
-  const borderInput = "border border-gray-400 rounded-md overflow-hidden";
-  const inputBase = "bg-transparent text-sm outline-none py-2 px-3 flex-1";
-  const newsletterBtn =
-    "bg-red-600 text-white font-semibold py-1 px-4 mt-4 rounded-md " +
-    hoverIcon;
-
-  return (
-    <>
-      {/* MOBILE FOOTER (screens < md) */}
-      <footer className={`block md:hidden py-12 px-6 ${mainFooter}`}>
-        {/*
-          Increased spacing:
-            gap-y-6 → gap-y-8
-            gap-x-10 → gap-x-16
-        */}
-        <div className="grid grid-cols-2 gap-y-8 gap-x-16 border-b border-gray-700 pb-8">
-          {/* LEFT COLUMN: Logo, About, Contacts, Address */}
-          <div>
-            <img src={Logo} alt="Front Row" className="h-12 w-auto" />
-            <h3 className="text-xl font-bold mt-2">FRONT ROW</h3>
-
-            <h4 className="text-lg font-bold mt-4 mb-2">About Us</h4>
-            <p className="text-sm flex items-center gap-2">
-              <FaInfoCircle className="text-xl" />
-              From the latest blockbusters to timeless classics.
-            </p>
-
-            <h4 className="text-lg font-bold mt-4 mb-2">Contacts</h4>
-            <p className="text-sm flex items-center gap-2">
-              <FaPhone className="text-xl" /> 011 234 5678
-            </p>
+const Footer = () => (
+  <footer className="mt-24 border-t border-velvet-700 bg-velvet-950">
+    <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-[1.5fr_1fr_1fr] md:px-8">
+      <div>
+        <Link to="/" className="flex items-center gap-2">
+          <img src={Logo} alt="" className="h-9" />
+          <span className="font-heading text-2xl font-black uppercase">Front Row</span>
+        </Link>
+        <p className="mt-4 max-w-sm text-sm leading-relaxed text-paper/60">
+          A cinema booking demo. Pick a showtime, grab seats while other people
+          watch them change in real time, and pay with a PayPal sandbox
+          account. No real tickets, no real money.
+        </p>
+      </div>
+      <nav aria-label="Site">
+        <p className="text-sm font-bold">Browse</p>
+        <ul className="mt-3 space-y-2 text-sm text-paper/60">
+          <li><Link className="hover:text-amber-400" to="/movies">Movies</Link></li>
+          <li><Link className="hover:text-amber-400" to="/booking">Showtimes</Link></li>
+          <li><Link className="hover:text-amber-400" to="/aboutus">About</Link></li>
+          <li><Link className="hover:text-amber-400" to="/contactus">Contact</Link></li>
+        </ul>
+      </nav>
+      <nav aria-label="Account">
+        <p className="text-sm font-bold">Your seats</p>
+        <ul className="mt-3 space-y-2 text-sm text-paper/60">
+          <li><Link className="hover:text-amber-400" to="/login">Log in</Link></li>
+          <li><Link className="hover:text-amber-400" to="/register">Create an account</Link></li>
+          <li><Link className="hover:text-amber-400" to="/tickets">My tickets</Link></li>
+          <li>
             <a
-              href="mailto:hello@frontrow.demo"
-              className="
-                mt-2 text-sm flex items-center gap-2
-                transition-colors duration-200
-                hover:text-gray-400
-              "
+              className="inline-flex items-center gap-2 hover:text-amber-400"
+              href="https://github.com/CDevmina/FrontRow"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <FaEnvelope className={`text-xl ${hoverIcon}`} />
-              hello@frontrow.demo
+              <FaGithub /> Source code
             </a>
-
-            <h4 className="text-lg font-bold mt-4 mb-2">Office Address</h4>
-            <p className="text-sm flex items-center gap-2">
-              <FaMapMarker className="text-xl" /> 135/C Galle Road, Colpetty
-            </p>
-          </div>
-
-          {/* RIGHT COLUMN: Quick Links, Support, Social */}
-          <div>
-            <h4 className="text-lg font-bold mb-2">Quick Links</h4>
-            <ul className="space-y-2">
-              <li>
-                <Link to="/contactus" className={hoverLink}>
-                  Contact Us
-                </Link>
-              </li>
-              <li>
-                <Link to="/aboutus" className={hoverLink}>
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link to="/booking" className={hoverLink}>
-                  Booking
-                </Link>
-              </li>
-              <li>
-                <Link to="/login" className={hoverLink}>
-                  Login
-                </Link>
-              </li>
-            </ul>
-
-            <h4 className="text-lg font-bold mt-4 mb-2">Support</h4>
-            <p className="text-sm flex items-center gap-2">
-              <FaQuestionCircle className="text-xl" /> Have Questions?{" "}
-              <a href="#" className={`underline ${hoverLink}`}>
-                Ask Here!
-              </a>
-            </p>
-
-            <h4 className="text-lg font-bold mt-4 mb-2">Connect with Us</h4>
-            <div className="flex gap-4 mt-2 text-2xl">
-              <a href="#" className={hoverLink}>
-                <FaFacebookF />
-              </a>
-              <a href="#" className={hoverLink}>
-                <FaInstagram />
-              </a>
-              <a href="#" className={hoverLink}>
-                <FaTwitter />
-              </a>
-              <a href="#" className={hoverLink}>
-                <FaYoutube />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Mobile Newsletter */}
-        <div className="mt-8 border-b border-gray-700 pb-8 text-center">
-          <h4 className="mt-4 text-lg font-semibold">Join our newsletter</h4>
-          <div
-            className={`mt-2 flex ${borderInput} justify-center max-w-md mx-auto`}
-          >
-            <input
-              type="email"
-              placeholder="Enter your email"
-              className={inputBase}
-            />
-            <button
-              className={`
-                text-black bg-white px-3 py-2 flex items-center justify-center
-                ${hoverIcon} 
-                ${hoverInvertBtn}
-              `}
-            >
-              <FaEnvelope />
-            </button>
-          </div>
-          <button className={`${newsletterBtn} block mx-auto`}>
-            SUBSCRIBE
-          </button>
-        </div>
-
-        {/* Mobile Bottom Section */}
-        <div className="flex flex-col sm:flex-row justify-between items-center mt-8 text-sm text-gray-400">
-         <p>© Front Row, Inc, 2025.</p>
-          <div className="flex space-x-4 mt-2 sm:mt-0">
-            <a
-              href="#"
-              className="hover:text-white transition-colors duration-200"
-            >
-              FAQ
-            </a>
-            <a
-              href="#"
-              className="hover:text-white transition-colors duration-200"
-            >
-              Terms and Conditions
-            </a>
-            <a
-              href="#"
-              className="hover:text-white transition-colors duration-200"
-            >
-              Privacy Policy
-            </a>
-          </div>
-        </div>
-      </footer>
-
-      {/* DESKTOP FOOTER (screens >= md) */}
-      <footer className={`hidden md:block py-12 px-16 ${mainFooter}`}>
-        <div className="grid grid-cols-4 gap-8 border-b border-gray-700 pb-8">
-          {/* (Unchanged Desktop Columns) */}
-          {/* Column 1: Logo & Newsletter */}
-          <div>
-            <div className="flex items-center space-x-2 mb-6">
-              <img src={Logo} alt="Front Row" className="h-16 w-auto" />
-              <h3 className="text-2xl font-bold">FRONT ROW</h3>
-            </div>
-            <h3 className="mt-4 text-lg font-semibold">Join our newsletter</h3>
-            <div className={`mt-3 flex ${borderInput}`}>
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className={inputBase}
-              />
-              <button
-                className={`
-                  text-black bg-white px-3 py-2
-                  ${hoverIcon}
-                  ${hoverInvertBtn}
-                `}
-              >
-                <FaEnvelope />
-              </button>
-            </div>
-            <button className={newsletterBtn}>SUBSCRIBE</button>
-          </div>
-
-          {/* Column 2: About & Contacts */}
-          <div className="space-y-4">
-            <div>
-              <h4 className="text-lg font-bold mb-4">About Us</h4>
-              <p className="text-sm flex items-center gap-2">
-                <FaInfoCircle className="text-xl" />
-                From the latest blockbusters to timeless classics.
-              </p>
-            </div>
-            <div>
-              <h4 className="text-lg font-bold mb-2">Contacts</h4>
-              <p className="text-sm flex items-center gap-2">
-                <FaPhone className="text-xl" /> 011 234 5678
-              </p>
-              <a
-                href="mailto:hello@frontrow.demo"
-                className="mt-2 text-sm flex items-center gap-2 transition-colors duration-200 hover:text-gray-400"
-              >
-                <FaEnvelope className={`text-xl ${hoverIcon}`} />
-                hello@frontrow.demo
-              </a>
-            </div>
-            <div>
-              <h4 className="text-lg font-bold mb-2">Office Address</h4>
-              <p className="text-sm flex items-center gap-2">
-                <FaMapMarker className="text-xl" /> 135/C Galle Road, Colpetty
-              </p>
-            </div>
-          </div>
-
-          {/* Column 3: Quick Links */}
-          <div>
-            <h4 className="text-lg font-bold mb-4">Quick Links</h4>
-            <ul className="space-y-2">
-              <li>
-                <Link to="/contactus" className={hoverLink}>
-                  Contact Us
-                </Link>
-              </li>
-              <li>
-                <Link to="/aboutus" className={hoverLink}>
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link to="/booking" className={hoverLink}>
-                  Booking
-                </Link>
-              </li>
-              <li>
-                <Link to="/login" className={hoverLink}>
-                  Login
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 4: Support & Social */}
-          <div>
-            <h4 className="text-lg font-bold mb-4">Support</h4>
-            <p className="text-sm flex items-center gap-2">
-              <FaQuestionCircle className="text-xl" /> Have Questions?{" "}
-              <a
-                href="#"
-                className={`inline-block text-white underline ${hoverLink}`}
-              >
-                Ask Here!
-              </a>
-            </p>
-            <h4 className="text-lg font-bold mt-4 mb-2">Connect with Us</h4>
-            <div className="flex gap-4 mt-2">
-              <a href="#" className={`text-2xl ${hoverLink}`}>
-                <FaFacebookF />
-              </a>
-              <a href="#" className={`text-2xl ${hoverLink}`}>
-                <FaInstagram />
-              </a>
-              <a href="#" className={`text-2xl ${hoverLink}`}>
-                <FaTwitter />
-              </a>
-              <a href="#" className={`text-2xl ${hoverLink}`}>
-                <FaYoutube />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom (Desktop) */}
-        <div className="flex flex-row justify-between items-center mt-8 text-sm text-gray-400">
-          <p>© Front Row, Inc, 2025.</p>
-          <div className="flex space-x-4">
-            <a
-              href="#"
-              className="hover:text-white transition-colors duration-200"
-            >
-              FAQ
-            </a>
-            <a
-              href="#"
-              className="hover:text-white transition-colors duration-200"
-            >
-              Terms and Conditions
-            </a>
-            <a
-              href="#"
-              className="hover:text-white transition-colors duration-200"
-            >
-              Privacy Policy
-            </a>
-          </div>
-        </div>
-      </footer>
-    </>
-  );
-};
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <p className="border-t border-velvet-700 px-4 py-5 text-center text-xs text-paper/40">
+      © {new Date().getFullYear()} Front Row. Demo data resets every night.
+    </p>
+  </footer>
+);
 
 export default Footer;

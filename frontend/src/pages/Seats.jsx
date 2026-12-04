@@ -1,10 +1,9 @@
 import { useEffect, useState, useMemo } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { FaMapMarkerAlt, FaCalendarAlt, FaClock } from "react-icons/fa";
-import styles from "./CSS/Seats.module.css";
+import { AnimatePresence, motion } from "motion/react";
 import { getShowtimeDetails } from "../utils/apiService";
-import ShowtimeSelection from "../components/ShowtimeSelection";
-import SeatGrid from "../components/SeatGrid";
+import SeatMap, { SeatLegend } from "../components/SeatMap";
 import TicketSelection from "../components/TicketSelection";
 import ActionButtons from "../components/ActionButtons";
 import LoadingScreen from "../components/LoadingScreen";
@@ -51,7 +50,6 @@ const SeatsPage = () => {
       try {
         const details = await getShowtimeDetails(showtimeId);
         setShowtimeDetails(details);
-        console.log("Showtime details:", details);
       } catch (error) {
         console.error("Failed to fetch showtime details:", error);
       }
@@ -182,19 +180,22 @@ const SeatsPage = () => {
     };
   }, [navigate]);
 
+  const [limitHit, setLimitHit] = useState(false);
+
   const handleSeatClick = (seat) => {
     if (showtimeDetails?.bookedSeats.includes(seat)) return;
 
     if (selectedSeats.includes(seat)) {
       setSelectedSeats(selectedSeats.filter((s) => s !== seat));
-      setAdultTickets(adultTickets - 1);
+      // Take the seat off whichever ticket type still has one
+      if (adultTickets > 0) setAdultTickets(adultTickets - 1);
+      else setChildTickets(Math.max(childTickets - 1, 0));
+      setLimitHit(false);
+    } else if (selectedSeats.length < 6) {
+      setSelectedSeats([...selectedSeats, seat]);
+      setAdultTickets(adultTickets + 1);
     } else {
-      if (selectedSeats.length < 6) {
-        setSelectedSeats([...selectedSeats, seat]);
-        setAdultTickets(adultTickets + 1);
-      } else {
-        alert("You can only select up to 6 seats.");
-      }
+      setLimitHit(true);
     }
   };
 
@@ -248,73 +249,112 @@ const SeatsPage = () => {
     return <LoadingScreen />;
   }
 
+  const minutes = Math.floor(timeLeft / 60);
+  const seconds = ("0" + (timeLeft % 60)).slice(-2);
+  const lowTime = timeLeft < 120;
+
   return (
-    <div className={styles.container}>
-      <div className={styles.mainContent}>
-        <div className={styles.header}>
-          <h1 className={styles.title}>{showtimeDetails.movieTitle}</h1>
-          <div className={styles.timerBox}>
-            <span>
-              {Math.floor(timeLeft / 60)}:{("0" + (timeLeft % 60)).slice(-2)}
-            </span>
-          </div>
-        </div>
-
-        <div className={styles.divider}></div>
-
-        <div className={styles.showtimeDetails}>
-          <div className={styles.detailItem}>
-            <FaMapMarkerAlt className={styles.icon} />
-            <span className={styles.detailText}>
+    <div className="mx-auto max-w-6xl px-4 pb-10 md:px-8">
+      <div className="flex flex-col gap-6 border-b border-velvet-700 pb-6 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p className="text-sm font-semibold text-amber-400">Pick your seats</p>
+          <h1 className="mt-1 font-heading text-5xl font-black uppercase leading-none md:text-7xl">
+            {showtimeDetails.movieTitle}
+          </h1>
+          <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-paper/70">
+            <span className="inline-flex items-center gap-2">
+              <FaMapMarkerAlt className="text-paper/40" />
               {showtimeDetails.cinemaLocation}
             </span>
-          </div>
-          <div className={styles.detailItem}>
-            <FaCalendarAlt className={styles.icon} />
-            <span className={styles.detailText}>{showtimeDetails.date}</span>
-          </div>
-          <div className={styles.detailItem}>
-            <FaClock className={styles.icon} />
-            <span className={styles.detailText}>
-              {showtimeDetails.theatreType}
+            <span className="inline-flex items-center gap-2">
+              <FaCalendarAlt className="text-paper/40" />
+              {showtimeDetails.date}
             </span>
-          </div>
+            <span className="inline-flex items-center gap-2">
+              <FaClock className="text-paper/40" />
+              {showtimeDetails.time}, {showtimeDetails.theatreType}
+            </span>
+          </p>
+        </div>
+        <div
+          className={`flex items-center gap-3 rounded-2xl border px-4 py-3 ${
+            lowTime ? "border-rose-500/60 text-rose-400" : "border-velvet-600"
+          }`}
+          role="timer"
+          aria-label="Time left to finish booking"
+        >
+          <span className="text-xs text-paper/60">Seats held for</span>
+          <span className="font-heading text-3xl font-black tabular-nums">
+            {minutes}:{seconds}
+          </span>
+        </div>
+      </div>
+
+      <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_320px]">
+        <div className="space-y-6">
+          <SeatMap
+            seats={seats}
+            selected={selectedSeats}
+            locked={lockedSeats}
+            booked={showtimeDetails.bookedSeats}
+            onToggle={handleSeatClick}
+          />
+          <SeatLegend />
         </div>
 
-        <div className={styles.divider}></div>
+        <aside className="h-max rounded-3xl border border-velvet-700 bg-velvet-800/60 p-6 lg:sticky lg:top-28">
+          <p className="text-sm font-semibold">Your seats</p>
+          <ul className="mt-3 flex min-h-[2.25rem] flex-wrap gap-2" aria-live="polite">
+            {selectedSeats.length === 0 && (
+              <li className="text-sm text-paper/50">
+                Tap a seat on the map. You can take up to six.
+              </li>
+            )}
+            <AnimatePresence initial={false}>
+              {selectedSeats.map((s) => (
+                <motion.li
+                  key={s}
+                  layout
+                  initial={{ opacity: 0, scale: 0.6 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.6 }}
+                >
+                  <button
+                    onClick={() => handleSeatClick(s)}
+                    className="rounded-full bg-amber-400 px-3 py-1 text-sm font-bold text-velvet-900"
+                    aria-label={`Remove seat ${s}`}
+                  >
+                    {s} ×
+                  </button>
+                </motion.li>
+              ))}
+            </AnimatePresence>
+          </ul>
+          {limitHit && (
+            <p className="mt-2 text-sm text-rose-400">
+              Six seats is the most one booking can hold.
+            </p>
+          )}
 
-        <ShowtimeSelection selectedShowtime={showtimeDetails.time} />
+          <TicketSelection
+            selectedSeats={selectedSeats}
+            adultTickets={adultTickets}
+            setAdultTickets={setAdultTickets}
+            childTickets={childTickets}
+            setChildTickets={setChildTickets}
+            ADULT_PRICE={showtimeDetails.adultTicketPrice}
+            CHILD_PRICE={showtimeDetails.kidTicketPrice}
+          />
 
-        <div className={styles.divider}></div>
-
-        <SeatGrid
-          seats={seats}
-          selectedSeats={selectedSeats}
-          reservedSeats={showtimeDetails.bookedSeats}
-          lockedSeats={lockedSeats}
-          handleSeatClick={handleSeatClick}
-        />
-
-        <TicketSelection
-          selectedSeats={selectedSeats}
-          adultTickets={adultTickets}
-          setAdultTickets={setAdultTickets}
-          childTickets={childTickets}
-          setChildTickets={setChildTickets}
-          ADULT_PRICE={showtimeDetails.adultTicketPrice}
-          CHILD_PRICE={showtimeDetails.kidTicketPrice}
-        />
-
-        <div className={styles.divider}></div>
-
-        <ActionButtons
-          selectedSeats={selectedSeats}
-          disabled={selectedSeats.length !== adultTickets + childTickets}
-          onBack={() => {
-            clearSession();
-            navigate(-1);
-          }}
-        />
+          <ActionButtons
+            selectedSeats={selectedSeats}
+            disabled={selectedSeats.length !== adultTickets + childTickets}
+            onBack={() => {
+              clearSession();
+              navigate(-1);
+            }}
+          />
+        </aside>
       </div>
     </div>
   );

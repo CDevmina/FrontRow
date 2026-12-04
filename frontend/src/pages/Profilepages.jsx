@@ -60,10 +60,10 @@ const ProfilePages = () => {
       <div className="container mx-auto w-full md:w-[75%] px-4 md:px-[15px] pt-4 md:pt-8">
         <div className="grid grid-cols-12 gap-4 md:gap-[30px]">
           <div className="col-span-12 flex flex-col md:flex-row justify-between items-center mb-2 pb-[0.1px] border-b-4 border-white">
-            <div className="ProfileTitle font-heading text-[32px] md:text-[48px] text-white mb-2 md:mb-0">
+            <div className="ProfileTitle font-heading text-[32px] md:text-[48px] text-paper mb-2 md:mb-0">
               ACCOUNT INFORMATION
             </div>
-            <div className="ProfileNav font-heading text-[18px] md:text-[24px] text-white">
+            <div className="ProfileNav font-heading text-[18px] md:text-[24px] text-paper">
               Home / Account Information
             </div>
           </div>
@@ -95,34 +95,34 @@ const ProfilePages = () => {
               className="space-y-2 md:space-y-1"
             >
               <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-0">
-                <label className="block font-heading text-white text-[20px] md:text-[27px] w-full md:w-[200px]">
+                <label className="block font-heading text-paper text-[20px] md:text-[27px] w-full md:w-[200px]">
                   First Name:
                 </label>
-                <div className="font-light text-white text-[18px] md:text-[24px]">
+                <div className="font-light text-paper text-[18px] md:text-[24px]">
                   {userDetails.firstName}
                 </div>
               </div>
               <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-0">
-                <label className="block font-heading text-white text-[20px] md:text-[27px] w-full md:w-[200px]">
+                <label className="block font-heading text-paper text-[20px] md:text-[27px] w-full md:w-[200px]">
                   Last Name:
                 </label>
-                <div className="font-light text-white text-[18px] md:text-[24px]">
+                <div className="font-light text-paper text-[18px] md:text-[24px]">
                   {userDetails.lastName}
                 </div>
               </div>
               <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-0">
-                <label className="block font-heading text-white text-[20px] md:text-[27px] w-full md:w-[200px]">
+                <label className="block font-heading text-paper text-[20px] md:text-[27px] w-full md:w-[200px]">
                   E-Mail:
                 </label>
-                <div className="font-light text-white text-[18px] md:text-[24px]">
+                <div className="font-light text-paper text-[18px] md:text-[24px]">
                   {userDetails.email}
                 </div>
               </div>
               <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-0">
-                <label className="block font-heading text-white text-[20px] md:text-[27px] w-full md:w-[200px]">
+                <label className="block font-heading text-paper text-[20px] md:text-[27px] w-full md:w-[200px]">
                   Phone:
                 </label>
-                <div className="font-light text-white text-[18px] md:text-[24px]">
+                <div className="font-light text-paper text-[18px] md:text-[24px]">
                   {userDetails.phone}
                 </div>
               </div>
@@ -135,7 +135,7 @@ const ProfilePages = () => {
               <Button
                 text="CHANGE PASSWORD"
                 url="/changepass"
-                className="!font-body !font-bold bg-primary text-white py-1 md:py-2 px-2 md:px-4 text-[18px] md:text-[24px] focus:outline-none"
+                className="!font-body !font-bold bg-primary text-paper py-1 md:py-2 px-2 md:px-4 text-[18px] md:text-[24px] focus:outline-none"
               />
             }
             isPasswordSection
@@ -145,10 +145,10 @@ const ProfilePages = () => {
               className="space-y-2 md:space-y-1"
             >
               <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-0">
-                <label className="block font-heading text-white text-[20px] md:text-[27px] w-full md:w-[200px]">
+                <label className="block font-heading text-paper text-[20px] md:text-[27px] w-full md:w-[200px]">
                   Password:
                 </label>
-                <div className="font-light text-white text-[18px] md:text-[24px]">
+                <div className="font-light text-paper text-[18px] md:text-[24px]">
                   *********
                 </div>
               </div>
@@ -167,31 +167,31 @@ const ProfilePages = () => {
                 >
                   <div className="flex flex-col gap-2">
                     <div className="flex justify-between items-start">
-                      <label className="block font-heading text-white text-[20px] md:text-[27px]">
+                      <label className="block font-heading text-paper text-[20px] md:text-[27px]">
                         {payment.movieTitle}
                       </label>
-                      <div className="text-red-500 font-semibold text-[16px] md:text-[20px]">
+                      <div className="text-rose-400 font-semibold text-[16px] md:text-[20px]">
                         LKR {payment.amount.toFixed(2)}
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-gray-300">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-paper/75">
                       <div className="font-light text-[16px] md:text-[18px]">
-                        <span className="text-gray-400">Booking Date:</span>{" "}
+                        <span className="text-paper/60">Booking Date:</span>{" "}
                         {new Date(payment.bookingDate).toLocaleDateString()}
                       </div>
                       <div className="font-light text-[16px] md:text-[18px]">
-                        <span className="text-gray-400">Order ID:</span>{" "}
+                        <span className="text-paper/60">Order ID:</span>{" "}
                         {payment.paypalOrderId}
                       </div>
                       <div className="font-light text-[16px] md:text-[18px]">
-                        <span className="text-gray-400">Seats:</span>{" "}
+                        <span className="text-paper/60">Seats:</span>{" "}
                         {payment.seats
                           .map((seat) => seat.seatNumber)
                           .join(", ")}
                       </div>
                       <div className="font-light text-[16px] md:text-[18px]">
-                        <span className="text-gray-400">Status:</span>{" "}
+                        <span className="text-paper/60">Status:</span>{" "}
                         <span
                           className={`${
                             payment.status === "COMPLETED"
@@ -212,10 +212,10 @@ const ProfilePages = () => {
       </div>
 
       {showDeleteConfirmation && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+        <div className="fixed inset-0 flex items-center justify-center bg-velvet-950 bg-opacity-50">
           <div className="bg-primary p-6 rounded-lg shadow-lg text-center">
-            <h2 className="text-white text-2xl mb-4">Are you sure?</h2>
-            <p className="text-white mb-6">
+            <h2 className="text-paper text-2xl mb-4">Are you sure?</h2>
+            <p className="text-paper mb-6">
               Do you really want to delete your account? This process cannot be
               undone.
             </p>

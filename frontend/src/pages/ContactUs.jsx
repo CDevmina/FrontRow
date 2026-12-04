@@ -162,7 +162,7 @@ const ContactUsPage = () => {
   };
 
   return (
-    <div className="bg-black min-h-screen flex flex-col items-center py-8 px-4 md:px-16">
+    <div className="bg-velvet-950 min-h-screen flex flex-col items-center py-8 px-4 md:px-16">
       {/* Breadcrumb */}
       <div className="w-full max-w-6xl mx-auto mb-4">
         <Breadcrumb
@@ -176,13 +176,13 @@ const ContactUsPage = () => {
 
       <div className="grid md:grid-cols-2 gap-8 w-full max-w-6xl">
         {/* Form Section */}
-        <div className="bg-[#121212] p-8 shadow-lg rounded-lg border border-gray-800">
+        <div className="bg-velvet-900 p-8 shadow-lg rounded-lg border border-velvet-700">
           <form className="space-y-6 flex flex-col" onSubmit={handleSubmit}>
             {/* Name Input */}
             <div>
               <label
                 htmlFor="name"
-                className="block mb-2 text-sm font-semibold text-white"
+                className="block mb-2 text-sm font-semibold text-paper"
               >
                 Your Name
               </label>
@@ -203,7 +203,7 @@ const ContactUsPage = () => {
                 required
               />
               {errors.name && touched.name && (
-                <p className="text-red-500 text-sm mt-1">{errors.name}</p>
+                <p className="text-rose-400 text-sm mt-1">{errors.name}</p>
               )}
             </div>
 
@@ -211,7 +211,7 @@ const ContactUsPage = () => {
             <div>
               <label
                 htmlFor="email"
-                className="block mb-2 text-sm font-semibold text-white"
+                className="block mb-2 text-sm font-semibold text-paper"
               >
                 Your Email
               </label>
@@ -232,7 +232,7 @@ const ContactUsPage = () => {
                 required
               />
               {errors.email && touched.email && (
-                <p className="text-red-500 text-sm mt-1">{errors.email}</p>
+                <p className="text-rose-400 text-sm mt-1">{errors.email}</p>
               )}
             </div>
 
@@ -240,7 +240,7 @@ const ContactUsPage = () => {
             <div>
               <label
                 htmlFor="phone"
-                className="block mb-2 text-sm font-semibold text-white"
+                className="block mb-2 text-sm font-semibold text-paper"
               >
                 Phone Number
               </label>
@@ -261,7 +261,7 @@ const ContactUsPage = () => {
                 required
               />
               {errors.phone && touched.phone && (
-                <p className="text-red-500 text-sm mt-1">{errors.phone}</p>
+                <p className="text-rose-400 text-sm mt-1">{errors.phone}</p>
               )}
             </div>
 
@@ -269,7 +269,7 @@ const ContactUsPage = () => {
             <div>
               <label
                 htmlFor="message"
-                className="block mb-2 text-sm font-semibold text-white"
+                className="block mb-2 text-sm font-semibold text-paper"
               >
                 Your Message
               </label>
@@ -290,7 +290,7 @@ const ContactUsPage = () => {
                 required
               ></textarea>
               {errors.message && touched.message && (
-                <p className="text-red-500 text-sm mt-1">{errors.message}</p>
+                <p className="text-rose-400 text-sm mt-1">{errors.message}</p>
               )}
             </div>
 
@@ -300,7 +300,7 @@ const ContactUsPage = () => {
                 id="terms"
                 name="terms"
                 type="checkbox"
-                className="w-4 h-4 border border-gray-800 rounded bg-[#121212] focus:ring-3 focus:ring-red-500 transition-all duration-300"
+                className="w-4 h-4 border border-velvet-700 rounded bg-velvet-900 focus:ring-3 focus:ring-amber-400 transition-all duration-300"
                 checked={formData.terms}
                 onChange={handleChange}
                 onBlur={() => {
@@ -311,16 +311,16 @@ const ContactUsPage = () => {
               />
               <label
                 htmlFor="terms"
-                className="ml-2 text-sm font-medium text-white"
+                className="ml-2 text-sm font-medium text-paper"
               >
                 I agree with the{" "}
-                <a href="#" className="text-red-500 hover:underline">
+                <a href="#" className="text-rose-400 hover:underline">
                   terms and conditions
                 </a>
               </label>
             </div>
             {errors.terms && touched.terms && (
-              <p className="text-red-500 text-sm mt-1">{errors.terms}</p>
+              <p className="text-rose-400 text-sm mt-1">{errors.terms}</p>
             )}
 
             {/* Submit Button */}
@@ -341,28 +341,28 @@ const ContactUsPage = () => {
           className={`bg-[#121212] p-8 shadow-lg rounded-lg grid grid-rows-3 gap-6 ${styles.boxSection}`}
         >
           <div className="flex flex-col items-start">
-            <h2 className="text-lg font-bold text-white mb-2">
+            <h2 className="text-lg font-bold text-paper mb-2">
               Marketing & Advertising
             </h2>
-            <p className="text-white">
+            <p className="text-paper">
               <FontAwesomeIcon icon={faPhone} /> 011 234 5678 <br />
               <FontAwesomeIcon icon={faEnvelope} /> marketing@frontrow.demo
             </p>
           </div>
 
           <div className="flex flex-col items-start">
-            <h2 className="text-lg font-bold text-white mb-2">
+            <h2 className="text-lg font-bold text-paper mb-2">
               Theater Contact Details
             </h2>
-            <p className="text-white">
+            <p className="text-paper">
               Sydney Opera House <br />
               <FontAwesomeIcon icon={faPhone} /> 011 234 5678 <br />
             </p>
           </div>
 
           <div className="flex flex-col items-start">
-            <h2 className="text-lg font-bold text-white mb-2">Help Desk</h2>
-            <p className="text-white">
+            <h2 className="text-lg font-bold text-paper mb-2">Help Desk</h2>
+            <p className="text-paper">
               Open: 9:00 AM - 6:00 PM (Monday - Friday) <br />
               <FontAwesomeIcon icon={faPhone} /> 011 234 5678 <br />
               <FontAwesomeIcon icon={faEnvelope} /> help@frontrow.demo

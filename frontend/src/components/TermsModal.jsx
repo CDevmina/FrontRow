@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 export default function TermsModal({ onAgree, onDisagree }) {
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-velvet-950 bg-opacity-50"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
@@ -18,7 +18,7 @@ export default function TermsModal({ onAgree, onDisagree }) {
           </h3>
           <button
             type="button"
-            className="text-gray-400 hover:text-gray-900 rounded-lg text-sm w-8 h-8"
+            className="text-paper/60 hover:text-gray-900 rounded-lg text-sm w-8 h-8"
             onClick={onDisagree}
             aria-label="Close modal"
           >
@@ -42,7 +42,7 @@ export default function TermsModal({ onAgree, onDisagree }) {
         </header>
 
         <main className="space-y-4">
-          <ul className="list-disc pl-5 text-base leading-relaxed text-gray-500 dark:text-gray-400">
+          <ul className="list-disc pl-5 text-base leading-relaxed text-paper/50 dark:text-gray-400">
             <li>
               The website is for personal use only. Do not use it for commercial
               purposes or in any way that is unlawful or harmful.
@@ -89,7 +89,7 @@ export default function TermsModal({ onAgree, onDisagree }) {
           </button>
           <button
             type="button"
-            className="text-white bg-[#e5090f] hover:bg-[#c1080c] focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-800"
+            className="text-paper bg-[#e5090f] hover:bg-[#c1080c] focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-800"
             onClick={onAgree}
           >
             Agree
