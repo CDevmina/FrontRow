@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 // `seats` is an array of rows; a null entry is an aisle gap.
 
 function Seat({ id, state, onClick, compact }) {
-  const base = compact ? "h-4 w-4 sm:h-5 sm:w-5" : "h-6 w-6 sm:h-7 sm:w-7";
+  const base = compact ? "h-4 w-4 sm:h-5 sm:w-5" : "h-5 w-5 sm:h-6 sm:w-6";
   const look = {
     free: "bg-velvet-600 hover:bg-paper/70 cursor-pointer",
     selected: "bg-amber-400 shadow-[0_0_18px_rgba(245,184,65,0.65)] cursor-pointer",

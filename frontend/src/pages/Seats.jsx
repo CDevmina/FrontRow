@@ -254,7 +254,7 @@ const SeatsPage = () => {
   const lowTime = timeLeft < 120;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-10 md:px-8">
+    <div className="mx-auto max-w-7xl px-4 pb-10 md:px-8">
       <div className="flex flex-col gap-6 border-b border-velvet-700 pb-6 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="text-sm font-semibold text-amber-400">Pick your seats</p>
@@ -291,7 +291,7 @@ const SeatsPage = () => {
       </div>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_320px]">
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <SeatMap
             seats={seats}
             selected={selectedSeats}
