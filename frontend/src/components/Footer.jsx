@@ -45,7 +45,11 @@ const Footer = () => (
       </nav>
     </div>
     <p className="border-t border-velvet-700 px-4 py-5 text-center text-xs text-paper/40">
-      © {new Date().getFullYear()} Front Row. Demo data resets every night.
+      © {new Date().getFullYear()} Front Row. Demo data resets every night. Film images from{" "}
+      <a href="https://www.themoviedb.org" target="_blank" rel="noreferrer" className="underline hover:text-paper/70">
+        TMDB
+      </a>
+      ; this product isn&apos;t endorsed or certified by TMDB.
     </p>
   </footer>
 );
