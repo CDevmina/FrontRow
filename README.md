@@ -52,3 +52,7 @@ The site is at http://localhost and the API docs are at http://localhost:5001/do
 - Data: MongoDB, Redis
 - Hosting: Azure Container Apps, Azure Static Web Apps, MongoDB Atlas, Upstash
 - CI/CD: GitHub Actions builds the image, deploys on every push to `main` and re-seeds the demo nightly
+
+## Image credits
+
+The posters and backdrops in `frontend/public/img/movies` come from [TMDB](https://www.themoviedb.org) and belong to the films' studios. They're here to make the demo look like a real cinema. This product uses the TMDB website's images but is not endorsed or certified by TMDB.
