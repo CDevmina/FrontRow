@@ -28,4 +28,13 @@ const initializeSocket = (server) => {
   return io;
 };
 
-module.exports = { initializeSocket, getSocketIO: () => io };
+// Every caller emits straight away, so say clearly when the server has not
+// been started rather than failing later with "cannot read 'to' of undefined".
+const getSocketIO = () => {
+  if (!io) {
+    throw new Error('Socket.io not initialized');
+  }
+  return io;
+};
+
+module.exports = { initializeSocket, getSocketIO };
