@@ -187,7 +187,7 @@ export default function Booking() {
                 className="grid gap-5 rounded-3xl border border-velvet-700 bg-velvet-800/50 p-4 sm:grid-cols-[120px_1fr] sm:p-5"
               >
                 <Link to={`/movies/${m._id}`} className="hidden sm:block">
-                  <img src={m.tallBanner} alt="" className="aspect-[2/3] w-full rounded-xl object-cover" />
+                  <img src={m.tallBanner} alt="" loading="lazy" decoding="async" className="aspect-[2/3] w-full rounded-xl object-cover" />
                 </Link>
                 <div>
                   <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">

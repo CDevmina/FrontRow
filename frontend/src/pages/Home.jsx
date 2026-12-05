@@ -18,8 +18,18 @@ const ease = [0.22, 1, 0.36, 1];
 function Hero({ movies }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const slides = movies.slice(0, 4);
+  const slides = useMemo(() => movies.slice(0, 4), [movies]);
   const movie = slides[index];
+
+  // Warm the cache with the other backdrops so each slide is ready before
+  // its turn instead of fading in half-loaded.
+  useEffect(() => {
+    slides.slice(1).forEach((m) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = m.wideBanner;
+    });
+  }, [slides]);
 
   useEffect(() => {
     if (paused || slides.length < 2) return;
@@ -52,6 +62,8 @@ function Hero({ movies }) {
           <motion.img
             src={movie.wideBanner}
             alt=""
+            fetchPriority="high"
+            decoding="async"
             className="h-full w-full object-cover"
             initial={{ scale: 1.12 }}
             animate={{ scale: 1 }}
