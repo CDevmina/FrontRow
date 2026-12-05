@@ -43,9 +43,6 @@ app.use(cors({
     allowedHeaders: ['Content-Type', 'Authorization'],
 }));
 
-// Serve static files from the "assets" directory
-app.use('/assets', express.static(path.join(__dirname, '/assets')));
-
 app.use(expressAppConfig.getApp());
 
 // Initialize the MongoDB connection and start the server

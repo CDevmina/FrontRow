@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
-import heroImage from "../assets/images/AboutUs/5.jpg";
+import heroImage from "../assets/images/AboutUs/5.webp";
 
 const ease = [0.22, 1, 0.36, 1];
 

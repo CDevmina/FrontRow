@@ -6,8 +6,6 @@
  * bookings made against them and resets the demo user's password.
  *
  *   MONGO_URI        Mongo connection string (required)
- *   PUBLIC_API_URL   Public URL of this API, used for banner image links
- *                    (default http://localhost:5001)
  *   DEMO_EMAIL       default demo@frontrow.demo
  *   DEMO_PASSWORD    default FrontRowDemo2026
  *   SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD
@@ -18,11 +16,13 @@ const { MongoClient, ObjectId } = require('mongodb');
 const bcryptjs = require('bcryptjs');
 
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/frontrow';
-const PUBLIC_API_URL = (process.env.PUBLIC_API_URL || 'http://localhost:5001').replace(/\/$/, '');
 const DEMO_EMAIL = process.env.DEMO_EMAIL || 'demo@frontrow.demo';
 const DEMO_PASSWORD = process.env.DEMO_PASSWORD || 'FrontRowDemo2026';
 
-const banner = (file) => `${PUBLIC_API_URL}/assets/Movies/${file}`;
+// Banners are served by the frontend (frontend/public/img/movies) so they come
+// from the static site's CDN instead of waking the API. A path relative to
+// the site root works on Azure Static Web Apps and in local dev alike.
+const banner = (name) => `/img/movies/${name}.webp`;
 
 const MOVIES = [
   {
@@ -33,8 +33,8 @@ const MOVIES = [
     genre: 'Animation',
     rating: '6.8',
     ageRating: 'E',
-    tallBanner: banner('TallBanners/1.jpg'),
-    wideBanner: banner('WideBanners/Moana2Banner.webp'),
+    tallBanner: banner('moana-2-poster'),
+    wideBanner: banner('moana-2-wide'),
     actors: ["Auli'i Cravalho", 'Dwayne Johnson'],
     director: 'David G. Derrick Jr.',
   },
@@ -46,8 +46,8 @@ const MOVIES = [
     genre: 'Sci-Fi',
     rating: '8.7',
     ageRating: 'PG-13',
-    tallBanner: banner('TallBanners/14.jpg'),
-    wideBanner: banner('WideBanners/Interstellar.jpeg'),
+    tallBanner: banner('interstellar-poster'),
+    wideBanner: banner('interstellar-wide'),
     actors: ['Matthew McConaughey', 'Anne Hathaway', 'Jessica Chastain'],
     director: 'Christopher Nolan',
   },
@@ -59,8 +59,8 @@ const MOVIES = [
     genre: 'Action',
     rating: '8.8',
     ageRating: 'PG-13',
-    tallBanner: banner('TallBanners/Inception.jpg'),
-    wideBanner: banner('WideBanners/Inception.jpg'),
+    tallBanner: banner('inception-poster'),
+    wideBanner: banner('inception-wide'),
     actors: ['Leonardo DiCaprio', 'Joseph Gordon-Levitt', 'Elliot Page'],
     director: 'Christopher Nolan',
   },
@@ -72,8 +72,8 @@ const MOVIES = [
     genre: 'Sci-Fi',
     rating: '5.7',
     ageRating: 'R',
-    tallBanner: banner('TallBanners/TheMatrix.jpg'),
-    wideBanner: banner('WideBanners/TheMatrix.jpeg'),
+    tallBanner: banner('the-matrix-resurrections-poster'),
+    wideBanner: banner('the-matrix-resurrections-wide'),
     actors: ['Keanu Reeves', 'Carrie-Anne Moss', 'Yahya Abdul-Mateen II'],
     director: 'Lana Wachowski',
   },
