@@ -61,17 +61,26 @@ describe('AuthService', () => {
 
   describe('authRegisterPOST', () => {
     it('should register a new user', async () => {
-      const user = { name: 'John Doe', email: 'test@example.com', password: 'password', phone: '1234567890', isAdmin: false };
+      const body = { firstName: 'John', lastName: 'Doe', email: 'test@example.com', password: 'password', phone: '1234567890' };
       dbMock.findOne.mockResolvedValue(null);
       bcryptjs.hash.mockResolvedValue('hashedPassword');
       dbMock.insertOne.mockResolvedValue({ insertedId: '60f1b7e7c50b02b4c8cfc047' });
 
-      const result = await AuthService.authRegisterPOST(user);
+      const result = await AuthService.authRegisterPOST(body);
       expect(result).toEqual({ message: 'User registered successfully' });
       expect(dbMock.collection).toHaveBeenCalledWith('users');
       expect(dbMock.findOne).toHaveBeenCalledWith({ email: 'test@example.com' });
       expect(bcryptjs.hash).toHaveBeenCalledWith('password', 10);
-      expect(dbMock.insertOne).toHaveBeenCalledWith({ ...user, password: 'hashedPassword' });
+      expect(dbMock.insertOne).toHaveBeenCalledWith({ ...body, password: 'hashedPassword', isAdmin: false });
+    });
+
+    it('never takes isAdmin from the request', async () => {
+      dbMock.findOne.mockResolvedValue(null);
+      bcryptjs.hash.mockResolvedValue('hashedPassword');
+      dbMock.insertOne.mockResolvedValue({ insertedId: '60f1b7e7c50b02b4c8cfc047' });
+
+      await AuthService.authRegisterPOST({ firstName: 'Eve', email: 'eve@example.com', password: 'password', isAdmin: true });
+      expect(dbMock.insertOne).toHaveBeenCalledWith(expect.objectContaining({ isAdmin: false }));
     });
 
     it('should throw an error if user already exists', async () => {

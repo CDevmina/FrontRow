@@ -1,8 +1,10 @@
 # Front Row
 
+[![CI](https://github.com/CDevmina/frontrow/actions/workflows/ci.yml/badge.svg)](https://github.com/CDevmina/frontrow/actions/workflows/ci.yml) [![Build and deploy](https://github.com/CDevmina/frontrow/actions/workflows/deploy.yml/badge.svg)](https://github.com/CDevmina/frontrow/actions/workflows/deploy.yml)
+
 A movie booking site where seat picks show up live for everyone looking at the same showtime.
 
-**Live demo:** LIVE_URL_PENDING
+**Live demo:** https://icy-ground-0b3348300.3.azurestaticapps.net
 
 Log in with `demo@frontrow.demo` / `FrontRowDemo2026`, or press "Log in as demo user" on the login page. Payments run in demo mode, so no money changes hands. Demo data resets every night.
 

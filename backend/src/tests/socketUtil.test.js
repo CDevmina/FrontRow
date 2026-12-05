@@ -14,7 +14,9 @@ describe('socketUtil', () => {
         };
         socketMock = {
             on: jest.fn(),
-            emit: jest.fn()
+            emit: jest.fn(),
+            join: jest.fn(),
+            leave: jest.fn()
         };
         Server.mockImplementation(() => serverMock);
         jest.spyOn(console, 'log').mockImplementation(() => {});
@@ -38,18 +40,23 @@ describe('socketUtil', () => {
             expect(serverMock.on).toHaveBeenCalledWith('connection', expect.any(Function));
         });
 
-        it('should handle connection and disconnection events', () => {
+        it('joins and leaves showtime rooms and handles disconnect', () => {
             const httpServerMock = {};
             initializeSocket(httpServerMock);
 
             const connectionCallback = serverMock.on.mock.calls[0][1];
             connectionCallback(socketMock);
 
-            expect(socketMock.on).toHaveBeenCalledWith('disconnect', expect.any(Function));
+            const handler = (event) => socketMock.on.mock.calls.find(([name]) => name === event)[1];
 
-            const disconnectCallback = socketMock.on.mock.calls[0][1];
-            disconnectCallback();
+            handler('join-showtime')('st-1');
+            expect(socketMock.join).toHaveBeenCalledWith('showtime-st-1');
 
+            handler('leave-showtime')('st-1');
+            expect(socketMock.leave).toHaveBeenCalledWith('showtime-st-1');
+
+            handler('disconnect')();
+            expect(console.log).toHaveBeenCalledWith('Client disconnected');
         });
 
         it('should emit custom events', () => {
@@ -75,7 +82,10 @@ describe('socketUtil', () => {
         });
 
         it('should throw an error if socket server is not initialized', () => {
-            expect(() => getSocketIO()).toThrow('Socket.io not initialized');
+            jest.isolateModules(() => {
+                const fresh = require('../utils/socketUtil');
+                expect(() => fresh.getSocketIO()).toThrow('Socket.io not initialized');
+            });
         });
     });
 });

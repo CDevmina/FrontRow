@@ -271,8 +271,9 @@ exports.getBookings = async function (userId) {
           "cinemas.formats.showtimes.showtimeId": booking.showtimeId
         });
 
-        // Extract showtime details
-        let movieTitle = movie.title || '';
+        // The movie can be gone (removed by an admin or a re-seed), so a
+        // missing one leaves the details blank instead of failing the list.
+        let movieTitle = movie ? movie.title || '' : '';
         let cinemaLocation = '';
         let theatreType = '';
         let showTime = '';
@@ -296,8 +297,7 @@ exports.getBookings = async function (userId) {
         // Return formatted booking details
         return {
           bookingNumber: booking.bookingNumber,
-          movieTitle: movieTitle,
-          movieTitle: movie ? movie.title : '',
+          movieTitle,
           seats: booking.seats.map(seat => seat.seatNumber),
           amount: booking.amount,
           status: booking.status,
@@ -339,12 +339,11 @@ exports.getPaymentHistory = async function (userId) {
           "cinemas.formats.showtimes.showtimeId": booking.showtimeId
         });
 
-        let movieTitle = movie.title || '';
+        const movieTitle = movie ? movie.title || '' : '';
 
         return {
           bookingNumber: booking.bookingNumber,
-          movieTitle: movieTitle,
-          seats: booking.seats.map(seat => seat.seatNumber),
+          movieTitle,
           bookingDate: booking.createdAt,
           paypalOrderId: booking.paypalOrderId || "",
           status: booking.status,
