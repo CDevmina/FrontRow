@@ -3,7 +3,7 @@ import React from 'react';
 function TextInput({ label, id, name, value, onChange }) {
   return (
     <div className="pb-4">
-      <label htmlFor={id} className="block text-sm font-medium text-white">
+      <label htmlFor={id} className="block text-sm font-medium text-paper">
         {label}
       </label>
       <input

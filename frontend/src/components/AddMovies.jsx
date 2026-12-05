@@ -62,7 +62,7 @@ function AddMovies() {
 
   return (
     <div className="p-4">
-      <h1 className="text-2xl font-bold mb-4 text-white">Add Movie</h1>
+      <h1 className="text-2xl font-bold mb-4 text-paper">Add Movie</h1>
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Tab navigation */}
         <div className="flex justify-center space-x-4 mb-4">
@@ -239,7 +239,7 @@ function AddMovies() {
         {/* Submit */}
         <button
           type="submit"
-          className="bg-blue-600 text-white py-2 px-4 rounded-md w-full hover:bg-blue-800"
+          className="bg-blue-600 text-paper py-2 px-4 rounded-md w-full hover:bg-blue-800"
         >
           Submit
         </button>

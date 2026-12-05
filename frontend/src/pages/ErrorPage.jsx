@@ -5,7 +5,7 @@ const ErrorPage = ({ title, message, details }) => {
   const navigate = useNavigate();
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-primary text-white p-4">
+    <div className="flex flex-col items-center justify-center min-h-screen bg-primary text-paper p-4">
       <h1 className="text-4xl font-bold mb-4">{title}</h1>
       <p className="text-lg mb-4">{message}</p>
       {details && (
@@ -13,7 +13,7 @@ const ErrorPage = ({ title, message, details }) => {
       )}
       <button
         onClick={() => navigate(-1)}
-        className="bg-secondary text-white py-2 px-4 rounded hover:bg-red-700 transition"
+        className="bg-secondary text-velvet-900 py-2 px-4 rounded hover:bg-amber-300 transition"
       >
         Go Back
       </button>

@@ -1,119 +1,121 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { motion } from "motion/react";
+import { FaStar } from "react-icons/fa";
 import { getMovieById } from "../utils/apiService";
-import Button from "../components/Button";
-import CustomTable from "../components/CustomTable";
 import LoadingScreen from "../components/LoadingScreen";
-import { useNavigate } from "react-router-dom";
 
-//Static images
-import cinema1 from "../assets/Cinemas/cinema1.png";
-import cinema2 from "../assets/Cinemas/cinema2.png";
-import cinema3 from "../assets/Cinemas/cinema3.png";
+const ease = [0.22, 1, 0.36, 1];
 
 const MovieDetails = () => {
   const navigate = useNavigate();
   const { id } = useParams();
   const [movie, setMovie] = useState(null);
-
-  useEffect(() => {
-    const fetchMovie = async () => {
-      try {
-        const movieData = await getMovieById(id);
-        setMovie(movieData);
-      } catch (error) {
-        console.error("Failed to fetch movie details:", error);
-      }
-    };
-
-    fetchMovie();
-  }, [id]);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, []);
+    getMovieById(id)
+      .then(setMovie)
+      .catch((e) => setError(e.message || "Couldn't load this film."));
+  }, [id]);
 
-  if (!movie) {
-    return <LoadingScreen />;
+  if (error) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 pt-32 text-center">
+        <p className="text-rose-400">{error}</p>
+        <Link to="/movies" className="btn-ghost mt-6">
+          Back to all films
+        </Link>
+      </div>
+    );
   }
+  if (!movie) return <LoadingScreen />;
+
+  const halls = movie.cinemas?.map((c) => c.name) ?? [];
+  const formats = [...new Set(movie.cinemas?.flatMap((c) => c.formats.map((f) => f.type)) ?? [])];
+  const year = movie.releaseDate ? new Date(movie.releaseDate).getFullYear() : null;
 
   return (
-    <div className="font-sans text-white bg-primary">
-      {/* Header Section */}
-      <div className="relative">
-        <div className="w-full h-[50vh] md:h-[75vh] lg:h-[100vh] relative">
-          <img
+    <div>
+      <section className="grain relative min-h-[92vh] overflow-hidden">
+        <motion.img
+          src={movie.wideBanner || movie.tallBanner}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+          initial={{ scale: 1.1, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1.6, ease }}
+        />
+        <div className="absolute inset-0 bg-velvet-950/55" />
+        <div className="absolute inset-0 bg-gradient-to-t from-velvet-900 via-velvet-900/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-velvet-950/90 via-velvet-950/40 to-transparent" />
+
+        <div className="relative mx-auto grid min-h-[92vh] max-w-7xl items-end gap-10 px-4 pb-16 pt-32 md:grid-cols-[260px_1fr] md:px-8">
+          <motion.img
             src={movie.tallBanner}
-            alt={movie.title}
-            className="absolute top-0 left-0 w-full h-full object-cover"
+            alt={`${movie.title} poster`}
+            initial={{ opacity: 0, y: 40, rotate: -3 }}
+            animate={{ opacity: 1, y: 0, rotate: -2 }}
+            transition={{ duration: 0.9, delay: 0.2, ease }}
+            className="hidden aspect-[2/3] w-full rounded-2xl object-cover shadow-[0_40px_80px_-30px_rgba(0,0,0,1)] md:block"
           />
-        </div>
-        <div className="absolute bottom-0 left-0 p-4 md:pl-32 md:pb-28">
-          <p className="text-lg md:text-2xl lg:text-3xl leading-tight">
-            NOW SCREENING
-          </p>
-          <h1 className="text-4xl md:text-6xl lg:text-8xl leading-tight text-shadow">
-            {movie.title}
-          </h1>
-          <p className="text-base md:text-lg lg:text-xl mt-2">{movie.genre}</p>
-          <p className="text-sm md:text-base lg:text-lg mt-2 mb-2">
-            {movie.duration} MIN |{" "}
-            <span className="text-yellow-500">{movie.rating}/10</span>
-          </p>
-          <div className="flex flex-col gap-2">
-            <Button
-              text="BUY TICKETS"
-              size="large"
-              onClick={() =>
-                navigate(`/booking?movie=${encodeURIComponent(movie.title)}`)
-              }
-            />
-            <Button text="WATCH TRAILER" url="/trailer" size="large" />
-          </div>
-        </div>
-      </div>
-
-      {/* Storyline and Cast Section */}
-      <div className="flex flex-wrap justify-between p-4 md:pl-32 md:pt-8">
-        {/* Storyline Section */}
-        <div className="w-full md:w-1/2 pr-4">
-          <h2 className="text-xl md:text-2xl lg:text-3xl mb-4">Storyline</h2>
-          <p className="max-w-full md:max-w-2xl text-gray-400">
-            {movie.description}
-          </p>
-          <div className="inline-block">
-            <p className="mt-4 font-bold">GENRES: {movie.genre}</p>
-            <div className="border-b-2 w-full mt-2"></div>
-          </div>
-
-          {/* Showing Info */}
-          <div className="mt-8 py-6 md:py-10">
-            <h3 className="text-lg md:text-xl lg:text-2xl">Now Showing At</h3>
-            <div className="flex space-x-4 mt-4">
-              <img
-                src={cinema1}
-                alt="Cinema 1"
-                className="w-16 h-16 md:w-24 md:h-24 object-contain rounded"
-              />
-              <img
-                src={cinema2}
-                alt="Cinema 2"
-                className="w-16 h-16 md:w-24 md:h-24 object-contain rounded"
-              />
-              <img
-                src={cinema3}
-                alt="Cinema 3"
-                className="w-16 h-16 md:w-24 md:h-24 object-contain rounded"
-              />
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3, ease }}
+          >
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-paper/80">
+              <span>{movie.genre}</span>
+              {year && <span>{year}</span>}
+              <span>{movie.duration} min</span>
+              <span className="rounded border border-paper/30 px-1.5 text-xs">{movie.ageRating}</span>
+              <span className="inline-flex items-center gap-1">
+                <FaStar className="text-amber-400" /> {movie.rating} / 10
+              </span>
+            </p>
+            <h1 className="mt-3 font-heading text-6xl font-black uppercase leading-[0.85] sm:text-8xl lg:text-9xl">
+              {movie.title}
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-paper/80">{movie.description}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <button
+                className="btn-primary"
+                onClick={() => navigate(`/booking?movie=${encodeURIComponent(movie.title)}`)}
+              >
+                See showtimes
+              </button>
+              <Link to="/movies" className="btn-ghost">
+                All films
+              </Link>
             </div>
-          </div>
+          </motion.div>
         </div>
+      </section>
 
-        {/* Cast Section */}
-        <div className="w-full md:w-1/2">
-          <CustomTable director={movie.director} actors={movie.actors} />
+      <section className="mx-auto grid max-w-7xl gap-10 px-4 pt-6 md:grid-cols-3 md:px-8">
+        <div>
+          <h2 className="font-sans text-sm font-bold tracking-normal text-paper/50">Director</h2>
+          <p className="mt-2 text-lg font-semibold">{movie.director || "Not listed"}</p>
         </div>
-      </div>
+        <div>
+          <h2 className="font-sans text-sm font-bold tracking-normal text-paper/50">Cast</h2>
+          <ul className="mt-2 space-y-1 text-lg">
+            {(movie.actors ?? []).map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 className="font-sans text-sm font-bold tracking-normal text-paper/50">Showing at</h2>
+          <ul className="mt-2 space-y-1 text-lg">
+            {halls.map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ul>
+          <p className="mt-2 text-sm text-paper/50">{formats.join(", ")}</p>
+        </div>
+      </section>
     </div>
   );
 };

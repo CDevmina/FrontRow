@@ -39,14 +39,14 @@ const LoginPage = () => {
           src={Logo}
           alt="Front Row"
         />
-        <h2 className="mt-2 text-center text-2xl/9 font-bold tracking-tight text-white">
+        <h2 className="mt-2 text-center text-2xl/9 font-bold tracking-tight text-paper">
           Front Row
         </h2>
       </div>
 
       <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
-        <div className="mb-8 rounded-md border border-gray-600 bg-gray-800 p-4 text-sm text-gray-200">
-          <p className="font-semibold text-white">Just looking around?</p>
+        <div className="mb-8 rounded-md border border-velvet-600 bg-velvet-800 p-4 text-sm text-gray-200">
+          <p className="font-semibold text-paper">Just looking around?</p>
           <p className="mt-1">
             Use the demo account: <span className="font-mono">{DEMO_EMAIL}</span>{" "}
             / <span className="font-mono">{DEMO_PASSWORD}</span>
@@ -54,7 +54,7 @@ const LoginPage = () => {
           <button
             type="button"
             onClick={() => onSubmit({ email: DEMO_EMAIL, password: DEMO_PASSWORD })}
-            className="mt-3 w-full rounded-md bg-secondary px-3 py-1.5 font-semibold text-white hover:opacity-90"
+            className="mt-3 w-full rounded-md bg-secondary px-3 py-1.5 font-semibold text-velvet-900 hover:opacity-90"
           >
             Log in as demo user
           </button>
@@ -69,7 +69,7 @@ const LoginPage = () => {
           <div>
             <label
               htmlFor="email"
-              className="block text-sm/6 font-medium text-white"
+              className="block text-sm/6 font-medium text-paper"
             >
               Email
             </label>
@@ -86,10 +86,10 @@ const LoginPage = () => {
                 name="email"
                 id="email"
                 autoComplete="email"
-                className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-secondary sm:text-sm/6"
+                className="field"
               />
               {errors.email && (
-                <p className="text-red-500 text-sm mt-1">
+                <p className="text-rose-400 text-sm mt-1">
                   {errors.email.message}
                 </p>
               )}
@@ -99,7 +99,7 @@ const LoginPage = () => {
           <div>
             <label
               htmlFor="password"
-              className="block text-sm/6 font-medium text-white"
+              className="block text-sm/6 font-medium text-paper"
             >
               Password
             </label>
@@ -112,10 +112,10 @@ const LoginPage = () => {
                 name="password"
                 id="password"
                 autoComplete="current-password"
-                className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-secondary sm:text-sm/6"
+                className="field"
               />
               {errors.password && (
-                <p className="text-red-500 text-sm mt-1">
+                <p className="text-rose-400 text-sm mt-1">
                   {errors.password.message}
                 </p>
               )}
@@ -126,20 +126,20 @@ const LoginPage = () => {
             <input
               id="rememberMe"
               type="checkbox"
-              className="w-4 h-4 appearance-none checked:bg-red-600 text-red-600 bg-gray-100 border-gray-300 rounded focus:ring-red-500 dark:focus:ring-red-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+              className="w-4 h-4 appearance-none checked:bg-red-600 text-rose-400 bg-gray-100 border-gray-300 rounded focus:ring-amber-400 dark:focus:ring-red-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
             />
             <label
               htmlFor="rememberMe"
-              className="ml-2 block text-sm text-white"
+              className="ml-2 block text-sm text-paper"
             >
               Remember me
             </label>
           </div>
 
           {loginError && (
-            <div className="text-red-500 text-sm mt-1">{loginError}</div>
+            <div className="text-rose-400 text-sm mt-1">{loginError}</div>
           )}
 
           <div>
@@ -151,11 +151,11 @@ const LoginPage = () => {
           </div>
         </form>
 
-        <p className="mt-10 text-center text-sm/6 text-gray-500">
+        <p className="mt-10 text-center text-sm/6 text-paper/50">
           Don&apos;t have an account?
           <Link
             to="/register"
-            className="font-semibold text-secondary hover:text-red-500"
+            className="font-semibold text-amber-400 hover:text-amber-300"
           >
             {" "}
             Sign up

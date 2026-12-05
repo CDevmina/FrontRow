@@ -450,7 +450,7 @@ const Payment = () => {
               <input
                 type="text"
                 id="promoCode"
-                className="bg-gray-800 border border-gray-700 text-gray-100 text-sm rounded-lg focus:ring-red-700 focus:border-red-700 block w-full p-2.5"
+                className="bg-velvet-800 border border-velvet-700 text-gray-100 text-sm rounded-lg focus:ring-red-700 focus:border-red-700 block w-full p-2.5"
                 placeholder="Have a promo code?"
                 value={promoCode}
                 onChange={(e) => setPromoCode(e.target.value)}
@@ -536,24 +536,24 @@ const Payment = () => {
 
               {/* Name */}
               <div className="mb-5">
-                <div className="bg-gray-800 border border-gray-700 text-gray-100 text-sm rounded-lg p-2.5">
-                  <p className="text-gray-400 text-xs mb-1">Name</p>
+                <div className="bg-velvet-800 border border-velvet-700 text-gray-100 text-sm rounded-lg p-2.5">
+                  <p className="text-paper/60 text-xs mb-1">Name</p>
                   <p className="text-gray-100">{`${userDetails.firstName} ${userDetails.lastName}`}</p>
                 </div>
               </div>
 
               {/* Phone */}
               <div className="mb-5">
-                <div className="bg-gray-800 border border-gray-700 text-gray-100 text-sm rounded-lg p-2.5">
-                  <p className="text-gray-400 text-xs mb-1">Phone</p>
+                <div className="bg-velvet-800 border border-velvet-700 text-gray-100 text-sm rounded-lg p-2.5">
+                  <p className="text-paper/60 text-xs mb-1">Phone</p>
                   <p className="text-gray-100">{userDetails.phone}</p>
                 </div>
               </div>
 
               {/* Email */}
               <div className="mb-5">
-                <div className="bg-gray-800 border border-gray-700 text-gray-100 text-sm rounded-lg p-2.5">
-                  <p className="text-gray-400 text-xs mb-1">Email</p>
+                <div className="bg-velvet-800 border border-velvet-700 text-gray-100 text-sm rounded-lg p-2.5">
+                  <p className="text-paper/60 text-xs mb-1">Email</p>
                   <p className="text-gray-100">{userDetails.email}</p>
                 </div>
               </div>
@@ -564,7 +564,7 @@ const Payment = () => {
                   <input
                     id="terms"
                     type="checkbox"
-                    className="w-4 h-4 border border-gray-700 rounded bg-gray-800 focus:ring-3 focus:ring-red-700"
+                    className="w-4 h-4 border border-velvet-700 rounded bg-velvet-800 focus:ring-3 focus:ring-red-700"
                     checked={termsAccepted}
                     onChange={handleTermsChange}
                   />
@@ -586,7 +586,7 @@ const Payment = () => {
                   <input
                     id="saveCard"
                     type="checkbox"
-                    className="w-4 h-4 border border-gray-700 rounded bg-gray-800 focus:ring-3 focus:ring-red-700"
+                    className="w-4 h-4 border border-velvet-700 rounded bg-velvet-800 focus:ring-3 focus:ring-red-700"
                   />
                 </div>
                 <label

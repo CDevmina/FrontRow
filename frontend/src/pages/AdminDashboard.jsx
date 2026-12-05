@@ -19,11 +19,11 @@ function AdminDashboard() {
   };
 
   return (
-    <div className="flex h-screen bg-[#1a1a1a] text-white overflow-hidden">
+    <div className="flex h-screen bg-velvet-900 text-paper overflow-hidden">
       {/* Sidebar Toggle Button */}
       <button
         onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-        className="md:hidden fixed top-4 right-4 z-50 p-2 bg-black rounded-md"
+        className="md:hidden fixed top-4 right-4 z-50 p-2 bg-velvet-950 rounded-md"
       >
         <svg
           className="w-6 h-6"
@@ -75,10 +75,10 @@ function AdminDashboard() {
               ))}
             </ul>
           </nav>
-          <div className="mt-auto pt-4 border-t border-gray-700">
+          <div className="mt-auto pt-4 border-t border-velvet-700">
             <button
               onClick={logout}
-              className="w-full text-left py-2 px-4 rounded-lg transition-all duration-200 hover:bg-red-600"
+              className="w-full text-left py-2 px-4 rounded-lg transition-all duration-200 hover:bg-amber-300"
             >
               Logout
             </button>
@@ -96,7 +96,7 @@ function AdminDashboard() {
       {/* Overlay for mobile */}
       {isSidebarOpen && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-50 z-30 md:hidden"
+          className="fixed inset-0 bg-velvet-950 bg-opacity-50 z-30 md:hidden"
           onClick={() => setIsSidebarOpen(false)}
         />
       )}

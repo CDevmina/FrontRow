@@ -2,11 +2,8 @@ import { Link } from "react-router-dom";
 import PropTypes from "prop-types";
 
 const Button = ({ text, onClick, url, customStyles = "" }) => {
-  const baseStyles =
-    "flex items-center px-4 py-2 bg-secondary text-black shadow-md rounded-md text-white font-semibold transition justify-center duration-300";
-  const hoverStyles = "hover:bg-secondary/50";
-  const pressStyles = "active:scale-95";
-  const buttonStyles = `${baseStyles} ${hoverStyles} ${pressStyles} ${customStyles}`;
+  // Shares its look with the .btn-primary class in index.css
+  const buttonStyles = `btn-primary ${customStyles}`;
 
   if (url) {
     return (

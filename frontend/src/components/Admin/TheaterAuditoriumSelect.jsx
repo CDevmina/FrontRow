@@ -179,7 +179,7 @@ function TheaterAuditoriumSelect({
     <div className="space-y-4">
       {/* Location Selection */}
       <div className="pb-4">
-        <label className="block text-sm font-medium text-white">Location</label>
+        <label className="block text-sm font-medium text-paper">Location</label>
         <select
           value={selectedLocation}
           onChange={handleLocationChange}
@@ -198,16 +198,16 @@ function TheaterAuditoriumSelect({
       {selectedLocation && (
         <div className="space-y-4">
           {availableCinemas.map((cinema) => (
-            <div key={cinema} className="p-4 border border-gray-700 rounded-lg">
+            <div key={cinema} className="p-4 border border-velvet-700 rounded-lg">
               <div className="flex items-center justify-between">
                 <label className="flex items-center space-x-2">
                   <input
                     type="checkbox"
                     checked={selectedCinemasList.includes(cinema)}
                     onChange={() => handleCinemaToggle(cinema)}
-                    className="rounded text-red-600 focus:ring-red-500"
+                    className="rounded text-rose-400 focus:ring-amber-400"
                   />
-                  <span className="text-white font-medium">{cinema}</span>
+                  <span className="text-paper font-medium">{cinema}</span>
                 </label>
               </div>
 
@@ -222,9 +222,9 @@ function TheaterAuditoriumSelect({
                             type="checkbox"
                             checked={!!cinemaFormats[cinema]?.formats[format]}
                             onChange={() => handleFormatToggle(cinema, format)}
-                            className="rounded text-red-600 focus:ring-red-500"
+                            className="rounded text-rose-400 focus:ring-amber-400"
                           />
-                          <span className="text-white">{format}</span>
+                          <span className="text-paper">{format}</span>
                         </label>
 
                         {cinemaFormats[cinema]?.formats[format] && (

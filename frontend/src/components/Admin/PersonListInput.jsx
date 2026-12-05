@@ -3,7 +3,7 @@ import React from "react";
 const PersonListInput = ({ label, persons = [], onChange, onAdd, onRemove }) => {
   return (
     <div className="pb-4">
-      <label className="block text-sm font-medium text-white">{label}</label>
+      <label className="block text-sm font-medium text-paper">{label}</label>
       {persons.map((person, index) => (
         <div key={index} className="flex space-x-2 mb-2">
           <input
@@ -15,7 +15,7 @@ const PersonListInput = ({ label, persons = [], onChange, onAdd, onRemove }) => 
           <button
             type="button"
             onClick={() => onRemove(index)}
-            className="bg-red-600 text-white py-1 px-4 rounded-md hover:scale-105 hover:bg-red-800"
+            className="bg-amber-400 text-velvet-900 py-1 px-4 rounded-md hover:scale-105 hover:bg-amber-300"
           >
             Remove
           </button>
@@ -24,7 +24,7 @@ const PersonListInput = ({ label, persons = [], onChange, onAdd, onRemove }) => 
       <button
         type="button"
         onClick={onAdd}
-        className="bg-green-600 text-white py-1 px-4 rounded-md hover:scale-105 hover:bg-green-800"
+        className="bg-green-600 text-paper py-1 px-4 rounded-md hover:scale-105 hover:bg-green-800"
       >
         Add {label}
       </button>

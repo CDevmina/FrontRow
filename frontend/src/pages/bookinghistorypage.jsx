@@ -36,12 +36,12 @@ const BookingCard = ({ booking }) => {
           {/* Header Section */}
           <div className="flex justify-between items-start">
             <div>
-              <h3 className="text-2xl font-bold text-white flex items-center gap-2">
-                <MdLocalMovies className="text-red-500" />
+              <h3 className="text-2xl font-bold text-paper flex items-center gap-2">
+                <MdLocalMovies className="text-rose-400" />
                 {booking.movieTitle}
               </h3>
-              <p className="text-gray-400 mt-1 flex items-center gap-2">
-                <FaTicketAlt className="text-red-500/70" />
+              <p className="text-paper/60 mt-1 flex items-center gap-2">
+                <FaTicketAlt className="text-rose-400/70" />
                 {booking.bookingNumber}
               </p>
             </div>
@@ -63,30 +63,30 @@ const BookingCard = ({ booking }) => {
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-3">
               <div className="flex items-center gap-2">
-                <FaCalendarAlt className="text-red-500/70" />
-                <span className="text-gray-300">{booking.showDate}</span>
+                <FaCalendarAlt className="text-rose-400/70" />
+                <span className="text-paper/75">{booking.showDate}</span>
               </div>
               <div className="flex items-center gap-2">
-                <FaClock className="text-red-500/70" />
-                <span className="text-gray-300">{booking.showTime}</span>
+                <FaClock className="text-rose-400/70" />
+                <span className="text-paper/75">{booking.showTime}</span>
               </div>
               <div className="flex items-center gap-2">
-                <FaMapMarkerAlt className="text-red-500/70" />
-                <span className="text-gray-300">{booking.cinemaLocation}</span>
+                <FaMapMarkerAlt className="text-rose-400/70" />
+                <span className="text-paper/75">{booking.cinemaLocation}</span>
               </div>
             </div>
             <div className="space-y-3">
               <div className="flex items-center gap-2">
-                <MdTheaters className="text-red-500/70" />
-                <span className="text-gray-300">{booking.theatreType}</span>
+                <MdTheaters className="text-rose-400/70" />
+                <span className="text-paper/75">{booking.theatreType}</span>
               </div>
               <div className="flex items-center gap-2">
-                <FaCouch className="text-red-500/70" />
-                <span className="text-gray-300">
+                <FaCouch className="text-rose-400/70" />
+                <span className="text-paper/75">
                   Seats: {booking.seats.join(", ")}
                 </span>
               </div>
-              <div className="text-xl font-bold text-white">
+              <div className="text-xl font-bold text-paper">
                 LKR {booking.amount.toFixed(2)}
               </div>
             </div>
@@ -95,7 +95,7 @@ const BookingCard = ({ booking }) => {
 
         {/* Right Column - QR Code */}
         <div className="flex flex-col items-center justify-center p-4 bg-black/30 rounded-lg">
-          <p className="text-gray-400 mb-4">Show QR code at cinema</p>
+          <p className="text-paper/60 mb-4">Show QR code at cinema</p>
           <BookingQRCode bookingNumber={booking.bookingNumber} />
         </div>
       </div>
@@ -223,7 +223,7 @@ const BookingHistoryPage = () => {
             <div className="grid grid-cols-12 gap-4 md:gap-[30px]">
               {!currentBookings.length && !previousBookings.length && (
                 <div className="col-span-12 text-center">
-                  <p className="text-white font-heading text-[20px] md:text-[24px]">
+                  <p className="text-paper font-heading text-[20px] md:text-[24px]">
                     There are no booking data available
                   </p>
                 </div>
@@ -231,7 +231,7 @@ const BookingHistoryPage = () => {
 
               {currentBookings.length > 0 && (
                 <div className="col-span-12">
-                  <h2 className="font-heading text-[24px] md:text-[36px] text-white mb-4">
+                  <h2 className="font-heading text-[24px] md:text-[36px] text-paper mb-4">
                     Current Bookings
                   </h2>
                   {currentCards.map((booking) => (
@@ -254,7 +254,7 @@ const BookingHistoryPage = () => {
 
               {previousBookings.length > 0 && (
                 <div className="col-span-12">
-                  <h2 className="font-heading text-[24px] md:text-[36px] text-white mb-4">
+                  <h2 className="font-heading text-[24px] md:text-[36px] text-paper mb-4">
                     Previous Bookings
                   </h2>
                   {previousCards.map((booking) => (

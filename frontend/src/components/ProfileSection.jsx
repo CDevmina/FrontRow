@@ -5,11 +5,11 @@ export default function ProfileSection({ title, children, actionButton, deleteBu
   return (
     <>
       <div className="col-span-12 flex justify-between items-center mb-2">
-        <div className="ProfileTitle font-heading text-[32px] text-white">
+        <div className="ProfileTitle font-heading text-[32px] text-paper">
           {title}
         </div>
         {actionButton && !isPasswordSection && (
-          <div className="ProfileNav font-heading text-[24px] text-white relative">
+          <div className="ProfileNav font-heading text-[24px] text-paper relative">
             {actionButton}
           </div>
         )}

@@ -85,7 +85,7 @@ function ManageBookings() {
 
   return (
     <div className="p-2 sm:p-4">
-      <h1 className="text-xl sm:text-2xl font-bold mb-4 text-white">Manage Bookings</h1>
+      <h1 className="text-xl sm:text-2xl font-bold mb-4 text-paper">Manage Bookings</h1>
       
       <div className="mb-4">
         <input
@@ -93,7 +93,7 @@ function ManageBookings() {
           placeholder="Search bookings..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full p-2 text-sm sm:text-base rounded-lg bg-gray-700 text-white"
+          className="w-full p-2 text-sm sm:text-base rounded-lg bg-velvet-700 text-paper"
         />
       </div>
 
@@ -110,13 +110,13 @@ function ManageBookings() {
               {filteredBookings.map((booking) => (
                 <React.Fragment key={booking.id}>
                   <tr 
-                    className="bg-gray-800 hover:bg-gray-700 cursor-pointer text-xs sm:text-sm"
+                    className="bg-velvet-800 hover:bg-velvet-700 cursor-pointer text-xs sm:text-sm"
                     onClick={() => toggleExpand(booking.id)}
                   >
-                    <td className="px-2 sm:px-4 py-2 sm:py-4 text-white whitespace-nowrap">{booking.bookingNumber}</td>
-                    <td className="px-2 sm:px-4 py-2 sm:py-4 text-white whitespace-nowrap">{booking.userEmail}</td>
-                    <td className="px-2 sm:px-4 py-2 sm:py-4 text-white whitespace-nowrap">${booking.amountPaid}</td>
-                    <td className="px-2 sm:px-4 py-2 sm:py-4 text-white whitespace-nowrap">{booking.seatsBooked.join(', ')}</td>
+                    <td className="px-2 sm:px-4 py-2 sm:py-4 text-paper whitespace-nowrap">{booking.bookingNumber}</td>
+                    <td className="px-2 sm:px-4 py-2 sm:py-4 text-paper whitespace-nowrap">{booking.userEmail}</td>
+                    <td className="px-2 sm:px-4 py-2 sm:py-4 text-paper whitespace-nowrap">${booking.amountPaid}</td>
+                    <td className="px-2 sm:px-4 py-2 sm:py-4 text-paper whitespace-nowrap">{booking.seatsBooked.join(', ')}</td>
                     <td className="px-2 sm:px-4 py-2 sm:py-4">
                       <div className="flex justify-center sm:justify-start">
                         <button 
@@ -124,7 +124,7 @@ function ManageBookings() {
                             e.stopPropagation();
                             handleDeleteClick(e, booking.id);
                           }}
-                          className="w-full sm:w-auto bg-red-600 text-white px-3 py-1.5 text-xs sm:text-sm rounded-md hover:bg-red-700 transition-all"
+                          className="w-full sm:w-auto bg-amber-400 text-velvet-900 px-3 py-1.5 text-xs sm:text-sm rounded-md hover:bg-amber-300 transition-all"
                         >
                           Delete
                         </button>
@@ -132,9 +132,9 @@ function ManageBookings() {
                     </td>
                   </tr>
                   {expandedId === booking.id && (
-                    <tr className="bg-gray-900">
+                    <tr className="bg-velvet-950">
                       <td colSpan="5" className="p-2 sm:p-4">
-                        <div className="text-white space-y-2 text-xs sm:text-sm">
+                        <div className="text-paper space-y-2 text-xs sm:text-sm">
                           <p><span className="font-bold">Movie:</span> {booking.movieName}</p>
                           <p><span className="font-bold">Movie Date:</span> {new Date(booking.movieDate).toLocaleDateString()}</p>
                           <p>
@@ -159,20 +159,20 @@ function ManageBookings() {
 
       {/* Delete Confirmation Modal */}
       {deleteId && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
-          <div className="bg-gray-800 p-4 sm:p-6 rounded-lg shadow-xl w-full max-w-sm mx-auto">
-            <h3 className="text-lg font-bold text-white mb-4">Confirm Delete</h3>
-            <p className="text-white mb-4">Are you sure you want to delete this booking?</p>
+        <div className="fixed inset-0 bg-velvet-950 bg-opacity-50 flex items-center justify-center p-4">
+          <div className="bg-velvet-800 p-4 sm:p-6 rounded-lg shadow-xl w-full max-w-sm mx-auto">
+            <h3 className="text-lg font-bold text-paper mb-4">Confirm Delete</h3>
+            <p className="text-paper mb-4">Are you sure you want to delete this booking?</p>
             <div className="flex justify-end space-x-2">
               <button
                 onClick={handleConfirmDelete}
-                className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700"
+                className="bg-amber-400 text-velvet-900 px-4 py-2 rounded hover:bg-amber-300"
               >
                 Delete
               </button>
               <button
                 onClick={handleCancelDelete}
-                className="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700"
+                className="bg-velvet-600 text-paper px-4 py-2 rounded hover:bg-velvet-700"
               >
                 Cancel
               </button>
