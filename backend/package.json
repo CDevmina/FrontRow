@@ -15,7 +15,7 @@
   "license": "Unlicense",
   "private": true,
   "dependencies": {
-    "bcryptjs": "^2.4.3",
+    "bcryptjs": "^3.0.3",
     "connect": "^3.2.0",
     "connect-redis": "^8.0.1",
     "cors": "^2.8.5",
