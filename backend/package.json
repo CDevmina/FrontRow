@@ -17,7 +17,7 @@
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "connect": "^3.2.0",
-    "connect-redis": "^8.0.1",
+    "connect-redis": "^11.0.0",
     "cors": "^2.8.6",
     "express-session": "^1.19.0",
     "js-yaml": "^3.3.0",
