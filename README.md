@@ -2,13 +2,19 @@
 
 [![CI](https://github.com/CDevmina/frontrow/actions/workflows/ci.yml/badge.svg)](https://github.com/CDevmina/frontrow/actions/workflows/ci.yml) [![Build and deploy](https://github.com/CDevmina/frontrow/actions/workflows/deploy.yml/badge.svg)](https://github.com/CDevmina/frontrow/actions/workflows/deploy.yml)
 
-A movie booking site where seat picks show up live for everyone looking at the same showtime.
+**Live:** https://icy-ground-0b3348300.3.azurestaticapps.net
 
-**Live demo:** https://icy-ground-0b3348300.3.azurestaticapps.net
+A movie booking site where seat picks show up live for everyone looking at the same showtime. Two
+people can't end up with the same seat: the first one to pick it holds it, and everyone else sees it
+turn red straight away.
 
-Log in with `demo@frontrow.demo` / `FrontRowDemo2026`, or press "Log in as demo user" on the login page. Payments run in demo mode, so no money changes hands. Demo data resets every night.
+Below, two visitors are on the same showing of Interstellar. Each pick on one side shows up as
+"someone is choosing" on the other, and both countdowns keep running.
 
-![Booking a ticket on Front Row](docs/frontrow-flow.gif)
+![Two visitors picking seats for the same showing](docs/img/two-visitors.gif)
+
+Log in with `demo@frontrow.demo` / `FrontRowDemo2026`, or press "Log in as demo user" on the login
+page. Payments run in demo mode, so no money changes hands. Demo data resets every night.
 
 ## How it works
 
@@ -25,7 +31,29 @@ flowchart LR
     API --> Redis
 ```
 
-When you pick seats, the API holds them in Redis for 5 minutes and sends a Socket.io event to everyone else on that showtime, so those seats show as taken on their screens. The countdown doesn't restart when you change seats. Paying turns the hold into a booking in MongoDB. Leaving the page, or letting the timer run out, puts the seats back on sale.
+When you pick seats, the API holds them in Redis for 5 minutes and sends a Socket.io event to
+everyone else on that showtime, so those seats show as taken on their screens. The countdown doesn't
+restart when you change seats. Paying turns the hold into a booking in MongoDB. Leaving the page, or
+letting the timer run out, puts the seats back on sale.
+
+## What's in it
+
+**Frontend (`frontend/`).** React 18, Vite, Tailwind CSS and Motion. Browse films and showtimes, pick
+seats on a live map, pay, and see past bookings. An admin page adds films, changes showtimes and manages bookings.
+
+**API (`backend/`).** Node.js on Express with oas3-tools, described in `backend/src/api/openapi.yaml`.
+
+- Each seat is locked with one Redis `SET NX` and an expiry that matches the hold. If any seat in a
+  pick is already locked, the seats taken so far are released and the whole pick fails, so a hold
+  never ends up half made.
+- Before a booking is saved, MongoDB is checked again for an active booking on the same seats, and the
+  booking must be for exactly the seats on the caller's hold.
+- Socket.io puts each viewer in a room per showtime, so seat updates only go to people looking at
+  that showing. The Container App runs one replica so every viewer shares the same rooms.
+- Passwords are hashed with bcrypt and sessions are JWTs. Adding, editing and deleting films needs an
+  admin token.
+- Jest tests cover sign-in, bookings, films, seat holds, the rate limits and the socket events, with a
+  fake Redis so they run without one.
 
 ### Limits
 
@@ -51,7 +79,7 @@ The API reads the caller's address from the last `X-Forwarded-For` entry, which 
 You need Docker.
 
 ```bash
-git clone https://github.com/CDevmina/FrontRow.git && cd FrontRow
+git clone https://github.com/CDevmina/frontrow.git && cd frontrow
 cp .env.example .env   # set JWT_SECRET and REDIS_PASSWORD
 docker compose up --build
 ```
@@ -64,13 +92,38 @@ docker compose exec backend npm run seed
 
 The site is at http://localhost and the API docs are at http://localhost:5001/docs.
 
+Tests:
+
+```bash
+cd backend && npm ci && npm test
+cd frontend && npm ci && npm run build
+```
+
+CI runs both on every pull request.
+
+## Deployment
+
+- The API runs on Azure Container Apps and scales to zero when idle, so the first request after a
+  quiet spell takes a few seconds. The frontend is on Azure Static Web Apps (Free). Data lives in
+  MongoDB Atlas and Upstash Redis.
+- `.github/workflows/deploy.yml` runs CI, builds the API image and deploys both parts on every push to
+  `main`. It also runs every night to re-seed the demo.
+- `deploy/azure/setup.sh` does the one-time Azure setup and is safe to re-run. GitHub Actions signs in
+  to Azure with a federated credential, so no Azure password is stored in the repo.
+
+## Secrets
+
+Nothing secret is committed. Locally `JWT_SECRET` and the database URLs live in a git-ignored `.env`.
+In Azure they're Container Apps secrets, passed in by `setup.sh` from your shell. Real PayPal payments
+need `VITE_PAYPAL_CLIENT_ID`; without it the site stays in demo payment mode.
+
 ## Stack
 
 - Frontend: React 18, Vite, Tailwind CSS
-- API: Node.js 20, Express, oas3-tools (OpenAPI 3.0), Socket.io, JWT with bcrypt
+- API: Node.js 25, Express, oas3-tools (OpenAPI 3.0), Socket.io, JWT with bcrypt, Jest
 - Data: MongoDB, Redis
 - Hosting: Azure Container Apps, Azure Static Web Apps, MongoDB Atlas, Upstash
-- CI/CD: GitHub Actions builds the image, deploys on every push to `main` and re-seeds the demo nightly
+- CI/CD: GitHub Actions, GHCR, Dependabot
 
 ## Image credits
 
