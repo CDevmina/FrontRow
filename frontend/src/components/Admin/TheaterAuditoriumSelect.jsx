@@ -183,7 +183,7 @@ function TheaterAuditoriumSelect({
         <select
           value={selectedLocation}
           onChange={handleLocationChange}
-          className="mt-1 p-2 w-full border border-gray-300 rounded-md shadow-sm focus:border-red-500 focus:outline-none text-black"
+          className="mt-1 p-2 w-full border border-gray-300 rounded-md shadow-xs focus:border-red-500 focus:outline-hidden text-black"
         >
           <option value="">Select Location</option>
           {theatersData.map((theater) => (
@@ -205,7 +205,7 @@ function TheaterAuditoriumSelect({
                     type="checkbox"
                     checked={selectedCinemasList.includes(cinema)}
                     onChange={() => handleCinemaToggle(cinema)}
-                    className="rounded text-rose-400 focus:ring-amber-400"
+                    className="rounded-sm text-rose-400 focus:ring-amber-400"
                   />
                   <span className="text-paper font-medium">{cinema}</span>
                 </label>
@@ -222,7 +222,7 @@ function TheaterAuditoriumSelect({
                             type="checkbox"
                             checked={!!cinemaFormats[cinema]?.formats[format]}
                             onChange={() => handleFormatToggle(cinema, format)}
-                            className="rounded text-rose-400 focus:ring-amber-400"
+                            className="rounded-sm text-rose-400 focus:ring-amber-400"
                           />
                           <span className="text-paper">{format}</span>
                         </label>

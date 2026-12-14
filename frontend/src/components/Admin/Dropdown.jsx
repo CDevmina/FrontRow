@@ -20,7 +20,7 @@ function Dropdown({data, selected, onDropdownChange, id, name, label}) {
         name={name}
         value={selected}
         onChange={handleChange}
-        className="mt-1 p-2 w-full border border-gray-300 rounded-md shadow-sm focus:border-red-500 focus:outline-none text-black"
+        className="mt-1 p-2 w-full border border-gray-300 rounded-md shadow-xs focus:border-red-500 focus:outline-hidden text-black"
       >
         <option value="">Select {label}</option>
         {data.map((item, index) => (

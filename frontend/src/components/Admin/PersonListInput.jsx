@@ -10,7 +10,7 @@ const PersonListInput = ({ label, persons = [], onChange, onAdd, onRemove }) => 
             type="text"
             value={person}
             onChange={(e) => onChange(index, e.target.value)}
-            className="p-2 w-full border border-gray-300 rounded-md shadow-sm focus:border-blue-200 focus:outline-none text-black"
+            className="p-2 w-full border border-gray-300 rounded-md shadow-xs focus:border-blue-200 focus:outline-hidden text-black"
           />
           <button
             type="button"

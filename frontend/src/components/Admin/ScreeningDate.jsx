@@ -11,7 +11,7 @@ const ScreeningDate = ({ label, selectedDate, onDateChange }) => {
       <DatePicker
         selected={selectedDate}
         onChange={onDateChange}
-        className="mt-1 p-2 w-full border border-gray-300 rounded-md shadow-sm text-black"
+        className="mt-1 p-2 w-full border border-gray-300 rounded-md shadow-xs text-black"
       />
     </div>
   );

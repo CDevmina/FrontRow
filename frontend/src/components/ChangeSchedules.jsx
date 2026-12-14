@@ -391,7 +391,7 @@ function EditSchedule() {
                               <button
                                 type="button"
                                 onClick={() => document.getElementById(`tall-banner-${schedule.id}`).click()}
-                                className="bg-blue-600 text-paper px-4 py-2 rounded hover:bg-blue-800 hover:scale-105 focus:outline-none transition-transform duration-200"
+                                className="bg-blue-600 text-paper px-4 py-2 rounded-sm hover:bg-blue-800 hover:scale-105 focus:outline-hidden transition-transform duration-200"
                               >
                                 Browse Tall Banner
                               </button>
@@ -412,7 +412,7 @@ function EditSchedule() {
                               <button
                                 type="button"
                                 onClick={() => document.getElementById(`wide-banner-${schedule.id}`).click()}
-                                className="bg-blue-600 text-paper px-4 py-2 rounded hover:bg-blue-800 hover:scale-105 focus:outline-none transition-transform duration-200"
+                                className="bg-blue-600 text-paper px-4 py-2 rounded-sm hover:bg-blue-800 hover:scale-105 focus:outline-hidden transition-transform duration-200"
                               >
                                 Browse Wide Banner
                               </button>
@@ -423,13 +423,13 @@ function EditSchedule() {
                             <div className="flex justify-end space-x-2">
                               <button
                                 onClick={handleSave}
-                                className="bg-blue-500 text-paper px-4 py-2 rounded hover:scale-105 hover:bg-blue-700"
+                                className="bg-blue-500 text-paper px-4 py-2 rounded-sm hover:scale-105 hover:bg-blue-700"
                               >
                                 Save
                               </button>
                               <button
                                 onClick={handleCancel}
-                                className="bg-gray-500 text-paper px-4 py-2 rounded hover:scale-105 hover:bg-amber-300"
+                                className="bg-gray-500 text-paper px-4 py-2 rounded-sm hover:scale-105 hover:bg-amber-300"
                               >
                                 Cancel
                               </button>
@@ -521,13 +521,13 @@ function EditSchedule() {
             <div className="flex justify-end space-x-2">
               <button
                 onClick={handleConfirmDelete}
-                className="bg-amber-400 text-velvet-900 px-4 py-2 rounded hover:bg-amber-300 hover:scale-105"
+                className="bg-amber-400 text-velvet-900 px-4 py-2 rounded-sm hover:bg-amber-300 hover:scale-105"
               >
                 Delete
               </button>
               <button
                 onClick={handleCancelDelete}
-                className="bg-velvet-600 text-paper px-4 py-2 rounded hover:bg-velvet-700 hover:scale-105"
+                className="bg-velvet-600 text-paper px-4 py-2 rounded-sm hover:bg-velvet-700 hover:scale-105"
               >
                 Cancel
               </button>

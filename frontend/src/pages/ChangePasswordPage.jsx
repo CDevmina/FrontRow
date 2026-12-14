@@ -93,7 +93,7 @@ const ChangePasswordPage = () => {
           <div>
             <Button
               text={isSubmitting ? "Updating..." : "Update Password"}
-              customStyles="w-full justify-center px-3 py-1.5 text-sm/6 font-semibold shadow-sm hover:bg-red-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+              customStyles="w-full justify-center px-3 py-1.5 text-sm/6 font-semibold shadow-xs hover:bg-red-500 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
               onClick={handleSubmit(onSubmit)}
               disabled={isSubmitting}
             />

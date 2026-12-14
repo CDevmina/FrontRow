@@ -25,7 +25,7 @@ const DurationInput = ({ label, id, name, value, onChange }) => {
         value={value}
         onChange={handleChange}
         placeholder="Enter duration in minutes"
-        className="mt-1 p-2 w-full border border-gray-300 rounded-md shadow-sm focus:border-red-500 focus:outline-none text-black"
+        className="mt-1 p-2 w-full border border-gray-300 rounded-md shadow-xs focus:border-red-500 focus:outline-hidden text-black"
       />
     </div>
   );

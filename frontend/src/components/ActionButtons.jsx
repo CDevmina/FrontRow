@@ -13,7 +13,7 @@ const ActionButtons = ({ selectedSeats, disabled, onBack, onContinue }) => {
         Back
       </button>
       <button
-        className="btn-primary flex-[2]"
+        className="btn-primary flex-2"
         disabled={selectedSeats.length === 0 || disabled}
         onClick={() => {
           if (onContinue) onContinue();

@@ -375,14 +375,19 @@
     width: 100%;
   }
 
-  form {
-    padding: 10px;
-  }
+  /* Bare element rules sit in the base layer so Tailwind utilities still
+     win over them, as they did before Tailwind 4 put utilities in a layer.
+     This file's CSS is global, so these reach every page. */
+  @layer base {
+    form {
+      padding: 10px;
+    }
 
-  input[type="text"],
-  input[type="email"],
-  button {
-    font-size: 0.9rem;
+    input[type="text"],
+    input[type="email"],
+    button {
+      font-size: 0.9rem;
+    }
   }
 
   .fixed.inset-0 {
@@ -445,10 +450,12 @@
     padding: 8px;
   }
 
-  input[type="text"],
-  input[type="email"],
-  button {
-    font-size: 0.8rem;
+  @layer base {
+    input[type="text"],
+    input[type="email"],
+    button {
+      font-size: 0.8rem;
+    }
   }
 
   .paymentLogo {
@@ -464,14 +471,23 @@
 }
 
 .actionButton:focus,
-.customRedButton:focus,
-button:focus {
+.customRedButton:focus {
   outline: 2px solid #f5b841;
   outline-offset: 2px;
 }
 
-button,
-input,
 .paymentOption {
   transition: all 0.3s ease;
+}
+
+@layer base {
+  button:focus {
+    outline: 2px solid #f5b841;
+    outline-offset: 2px;
+  }
+
+  button,
+  input {
+    transition: all 0.3s ease;
+  }
 }

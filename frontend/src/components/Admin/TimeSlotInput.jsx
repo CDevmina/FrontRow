@@ -13,7 +13,7 @@ function TimeSlotInput({ timeSlots, handleTimeChange, handleDeleteTimeSlot, hand
           <DatePicker
             selected={slot.startTime}
             onChange={(time) => handleTimeChange(index, "startTime", time)}
-            className="p-2 w-full border border-gray-300 rounded-md shadow-sm text-black"
+            className="p-2 w-full border border-gray-300 rounded-md shadow-xs text-black"
             showTimeSelect
             timeIntervals={15}
             dateFormat="MMMM d, yyyy h:mm aa"

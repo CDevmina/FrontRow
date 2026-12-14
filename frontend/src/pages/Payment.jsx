@@ -573,7 +573,7 @@ const Payment = () => {
                   <input
                     id="terms"
                     type="checkbox"
-                    className="w-4 h-4 border border-velvet-700 rounded bg-velvet-800 focus:ring-3 focus:ring-red-700"
+                    className="w-4 h-4 border border-velvet-700 rounded-sm bg-velvet-800 focus:ring-3 focus:ring-red-700"
                     checked={termsAccepted}
                     onChange={handleTermsChange}
                   />
@@ -595,7 +595,7 @@ const Payment = () => {
                   <input
                     id="saveCard"
                     type="checkbox"
-                    className="w-4 h-4 border border-velvet-700 rounded bg-velvet-800 focus:ring-3 focus:ring-red-700"
+                    className="w-4 h-4 border border-velvet-700 rounded-sm bg-velvet-800 focus:ring-3 focus:ring-red-700"
                   />
                 </div>
                 <label

@@ -48,8 +48,8 @@ const MovieDetails = () => {
           transition={{ duration: 1.6, ease }}
         />
         <div className="absolute inset-0 bg-velvet-950/55" />
-        <div className="absolute inset-0 bg-gradient-to-t from-velvet-900 via-velvet-900/60 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-velvet-950/90 via-velvet-950/40 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-velvet-900 via-velvet-900/60 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-r from-velvet-950/90 via-velvet-950/40 to-transparent" />
 
         <div className="relative mx-auto grid min-h-[92vh] max-w-7xl items-end gap-10 px-4 pb-16 pt-32 md:grid-cols-[260px_1fr] md:px-8">
           <motion.img
@@ -58,7 +58,7 @@ const MovieDetails = () => {
             initial={{ opacity: 0, y: 40, rotate: -3 }}
             animate={{ opacity: 1, y: 0, rotate: -2 }}
             transition={{ duration: 0.9, delay: 0.2, ease }}
-            className="hidden aspect-[2/3] w-full rounded-2xl object-cover shadow-[0_40px_80px_-30px_rgba(0,0,0,1)] md:block"
+            className="hidden aspect-2/3 w-full rounded-2xl object-cover shadow-[0_40px_80px_-30px_rgba(0,0,0,1)] md:block"
           />
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -69,12 +69,12 @@ const MovieDetails = () => {
               <span>{movie.genre}</span>
               {year && <span>{year}</span>}
               <span>{movie.duration} min</span>
-              <span className="rounded border border-paper/30 px-1.5 text-xs">{movie.ageRating}</span>
+              <span className="rounded-sm border border-paper/30 px-1.5 text-xs">{movie.ageRating}</span>
               <span className="inline-flex items-center gap-1">
                 <FaStar className="text-amber-400" /> {movie.rating} / 10
               </span>
             </p>
-            <h1 className="mt-3 font-heading text-6xl font-black uppercase leading-[0.85] sm:text-8xl lg:text-9xl">
+            <h1 className="mt-3 font-heading text-6xl font-black uppercase leading-[0.85] sm:text-8xl sm:leading-none lg:text-9xl">
               {movie.title}
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-paper/80">{movie.description}</p>

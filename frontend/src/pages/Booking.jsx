@@ -111,7 +111,7 @@ export default function Booking() {
       </p>
 
       {/* Day strip */}
-      <div className="-mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none]" role="tablist" aria-label="Day">
+      <div className="-mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-2 scrollbar-none" role="tablist" aria-label="Day">
         {dates.map((d) => {
           const l = dayLabel(d);
           const active = d === day;
@@ -142,7 +142,7 @@ export default function Booking() {
 
       {/* Filters */}
       <div className="mt-6 flex flex-col gap-3 border-b border-velvet-700 pb-6 lg:flex-row lg:items-center lg:justify-between">
-        <div className="-mx-4 flex overflow-x-auto px-4 [scrollbar-width:none]">
+        <div className="-mx-4 flex overflow-x-auto px-4 scrollbar-none">
           <Chip layoutId="film" active={movie === ALL} onClick={() => setMovie(ALL)}>
             All films
           </Chip>
@@ -187,7 +187,7 @@ export default function Booking() {
                 className="grid gap-5 rounded-3xl border border-velvet-700 bg-velvet-800/50 p-4 sm:grid-cols-[120px_1fr] sm:p-5"
               >
                 <Link to={`/movies/${m._id}`} className="hidden sm:block">
-                  <img src={m.tallBanner} alt="" loading="lazy" decoding="async" className="aspect-[2/3] w-full rounded-xl object-cover" />
+                  <img src={m.tallBanner} alt="" loading="lazy" decoding="async" className="aspect-2/3 w-full rounded-xl object-cover" />
                 </Link>
                 <div>
                   <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">

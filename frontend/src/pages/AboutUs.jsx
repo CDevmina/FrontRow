@@ -50,13 +50,13 @@ export default function AboutUs() {
     <div>
       <section className="grain relative -mt-20 h-[60vh] min-h-[420px] overflow-hidden md:-mt-24">
         <img src={heroImage} alt="" className="h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-velvet-900 via-velvet-900/50 to-velvet-950/40" />
+        <div className="absolute inset-0 bg-linear-to-t from-velvet-900 via-velvet-900/50 to-velvet-950/40" />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-4 pb-12 md:px-8">
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease }}
-            className="max-w-4xl font-heading text-6xl font-black uppercase leading-[0.9] md:text-8xl"
+            className="max-w-4xl font-heading text-6xl font-black uppercase leading-[0.9] md:text-8xl md:leading-none"
           >
             Two people, one seat, no double booking
           </motion.h1>
@@ -91,7 +91,7 @@ export default function AboutUs() {
               transition={{ duration: 0.5, delay: i * 0.05, ease }}
               className="relative"
             >
-              <span className="absolute -left-[41px] top-1 grid h-5 w-5 place-items-center rounded-full border-2 border-amber-400 bg-velvet-900 text-[10px] font-bold text-amber-400">
+              <span className="absolute left-[-41px] top-1 grid h-5 w-5 place-items-center rounded-full border-2 border-amber-400 bg-velvet-900 text-[10px] font-bold text-amber-400">
                 {i + 1}
               </span>
               <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-8">

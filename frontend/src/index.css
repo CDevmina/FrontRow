@@ -1,7 +1,74 @@
+@import 'tailwindcss';
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@theme {
+  --color-primary: #160b17;
+  --color-secondary: #f5b841;
+
+  --color-velvet-600: #3d2541;
+  --color-velvet-700: #2d1a30;
+  --color-velvet-800: #211223;
+  --color-velvet-900: #160b17;
+  --color-velvet-950: #100711;
+
+  --color-amber-300: #ffd98a;
+  --color-amber-400: #f5b841;
+  --color-amber-500: #e0a02a;
+
+  --color-rose-400: #ff6b86;
+  --color-rose-500: #ff4d6d;
+
+  --color-paper: #f6ede8;
+
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Big Shoulders Display', Impact, sans-serif;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-sm font-bold text-velvet-900 transition hover:bg-amber-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
+}
+
+@utility btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-paper/25 px-6 py-3 text-sm font-semibold text-paper transition hover:border-paper/60 hover:bg-paper/5 active:scale-[0.98];
+}
+
+@utility field {
+  @apply block w-full rounded-xl border border-velvet-600 bg-velvet-800 px-4 py-3 text-paper outline-hidden transition placeholder:text-paper/35 focus:border-amber-400;
+}
+
+@utility grain {
+  /* Soft film grain over large photos */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
 
 @layer base {
   h1,
@@ -19,34 +86,13 @@
   }
 
   :focus-visible {
-    outline: 2px solid theme("colors.amber.400");
+    outline: 2px solid var(--color-amber-400);
     outline-offset: 2px;
   }
 
   ::selection {
-    background: theme("colors.amber.400");
-    color: theme("colors.velvet.900");
-  }
-}
-
-@layer components {
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-sm font-bold text-velvet-900 transition hover:bg-amber-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
-  }
-  .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-paper/25 px-6 py-3 text-sm font-semibold text-paper transition hover:border-paper/60 hover:bg-paper/5 active:scale-[0.98];
-  }
-  .field {
-    @apply block w-full rounded-xl border border-velvet-600 bg-velvet-800 px-4 py-3 text-paper outline-none transition placeholder:text-paper/35 focus:border-amber-400;
-  }
-  /* Soft film grain over large photos */
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.08;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background: var(--color-amber-400);
+    color: var(--color-velvet-900);
   }
 }
 

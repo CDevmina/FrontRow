@@ -71,7 +71,7 @@ export default function SeatMap({
         {/* Curved screen with a soft projector glow */}
         <div className="relative mx-auto mb-10 w-[92%]">
           <div className="h-3 rounded-[50%/100%_100%_0_0] border-t-4 border-amber-300/80" />
-          <div className="pointer-events-none absolute inset-x-0 top-1 h-16 bg-gradient-to-b from-amber-300/20 to-transparent blur-md" />
+          <div className="pointer-events-none absolute inset-x-0 top-1 h-16 bg-linear-to-b from-amber-300/20 to-transparent blur-md" />
           <p className="mt-1 text-center text-[11px] font-semibold tracking-[0.3em] text-paper/40">
             SCREEN
           </p>
