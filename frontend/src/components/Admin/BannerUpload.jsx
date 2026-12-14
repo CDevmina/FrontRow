@@ -4,7 +4,7 @@ function BannerUpload({ label, bannerPreview, onUpload }) {
   return (
     <div className="pb-4">
       <label className="block text-sm font-medium text-paper">{label}</label>
-      <div className="relative border border-gray-300 rounded-md mt-1 shadow-sm p-2 flex items-center bg-white">
+      <div className="relative border border-gray-300 rounded-md mt-1 shadow-xs p-2 flex items-center bg-white">
         {bannerPreview ? (
           <img
             src={bannerPreview}

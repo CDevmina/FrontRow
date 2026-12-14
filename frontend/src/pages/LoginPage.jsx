@@ -126,7 +126,7 @@ const LoginPage = () => {
             <input
               id="rememberMe"
               type="checkbox"
-              className="w-4 h-4 appearance-none checked:bg-red-600 text-rose-400 bg-gray-100 border-gray-300 rounded focus:ring-amber-400 dark:focus:ring-red-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+              className="w-4 h-4 appearance-none checked:bg-red-600 text-rose-400 bg-gray-100 border-gray-300 rounded-sm focus:ring-amber-400 dark:focus:ring-red-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
             />
@@ -146,7 +146,7 @@ const LoginPage = () => {
             <Button
               type="submit"
               text="Sign in"
-              customStyles="w-full justify-center px-3 py-1.5 text-sm/6 font-semibold shadow-sm hover:bg-red-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+              customStyles="w-full justify-center px-3 py-1.5 text-sm/6 font-semibold shadow-xs hover:bg-red-500 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
             />
           </div>
         </form>

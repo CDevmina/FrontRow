@@ -313,7 +313,7 @@ const SeatsPage = () => {
 
         <aside className="h-max rounded-3xl border border-velvet-700 bg-velvet-800/60 p-6 lg:sticky lg:top-28">
           <p className="text-sm font-semibold">Your seats</p>
-          <ul className="mt-3 flex min-h-[2.25rem] flex-wrap gap-2" aria-live="polite">
+          <ul className="mt-3 flex min-h-9 flex-wrap gap-2" aria-live="polite">
             {selectedSeats.length === 0 && (
               <li className="text-sm text-paper/50">
                 Tap a seat on the map. You can take up to six, and they&apos;re

@@ -73,8 +73,8 @@ function Hero({ movies }) {
       </AnimatePresence>
 
       <div className="absolute inset-0 bg-velvet-950/30" />
-      <div className="absolute inset-0 bg-gradient-to-t from-velvet-900 via-velvet-900/40 to-velvet-950/30" />
-      <div className="absolute inset-0 bg-gradient-to-r from-velvet-950/80 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-linear-to-t from-velvet-900 via-velvet-900/40 to-velvet-950/30" />
+      <div className="absolute inset-0 bg-linear-to-r from-velvet-950/80 via-transparent to-transparent" />
 
       <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-4 pb-20 md:px-8 md:pb-24">
         <AnimatePresence mode="wait">
@@ -95,11 +95,11 @@ function Hero({ movies }) {
               <span className="inline-flex items-center gap-1">
                 <FaStar className="text-amber-400" /> {movie.rating}
               </span>
-              <span className="rounded border border-paper/30 px-1.5 text-xs">
+              <span className="rounded-sm border border-paper/30 px-1.5 text-xs">
                 {movie.ageRating}
               </span>
             </p>
-            <h1 className="mt-4 font-heading text-6xl font-black uppercase leading-[0.85] sm:text-8xl lg:text-[9rem]">
+            <h1 className="mt-4 font-heading text-6xl font-black uppercase leading-[0.85] sm:text-8xl sm:leading-none lg:text-[9rem]">
               {movie.title}
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-paper/80 md:text-lg">
@@ -112,7 +112,7 @@ function Hero({ movies }) {
               >
                 Pick seats
               </Link>
-              <Link to={`/movies/${movie._id}`} className="btn-ghost backdrop-blur">
+              <Link to={`/movies/${movie._id}`} className="btn-ghost backdrop-blur-sm">
                 About the film
               </Link>
             </div>
@@ -185,7 +185,7 @@ function Poster({ movie }) {
       >
         <motion.div
           style={{ rotateX: rx, rotateY: ry }}
-          className="relative aspect-[2/3] overflow-hidden rounded-2xl bg-velvet-800 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]"
+          className="relative aspect-2/3 overflow-hidden rounded-2xl bg-velvet-800 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]"
         >
           <img
             src={movie.tallBanner}
@@ -193,7 +193,7 @@ function Poster({ movie }) {
             loading="lazy"
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-velvet-950/90 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
+          <div className="absolute inset-0 bg-linear-to-t from-velvet-950/90 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
           <span className="absolute bottom-3 left-3 translate-y-2 rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-velvet-900 opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100">
             See showtimes
           </span>
@@ -256,7 +256,7 @@ function NowShowing({ movies }) {
       </div>
       <ul
         ref={rail}
-        className="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-6 [scrollbar-width:none] md:-mx-8 md:px-8"
+        className="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-6 scrollbar-none md:-mx-8 md:px-8"
       >
         {movies.map((m) => (
           <Poster key={m._id} movie={m} />

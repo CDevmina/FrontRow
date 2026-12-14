@@ -42,7 +42,7 @@ export default function Movies() {
               />
             </motion.li>
           ) : (
-            <li key={i} className="aspect-[2/3] animate-pulse rounded-2xl bg-velvet-800" />
+            <li key={i} className="aspect-2/3 animate-pulse rounded-2xl bg-velvet-800" />
           ),
         )}
       </ul>

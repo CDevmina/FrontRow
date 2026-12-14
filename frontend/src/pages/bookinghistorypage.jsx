@@ -19,7 +19,7 @@ const BookingCard = ({ booking }) => {
   return (
     <div
       className={`
-      bg-gray-900/50 backdrop-blur-sm rounded-xl p-6 mb-6
+      bg-gray-900/50 backdrop-blur-xs rounded-xl p-6 mb-6
       border border-white/10 shadow-xl
       transform transition-all duration-300 ease-in-out
       ${

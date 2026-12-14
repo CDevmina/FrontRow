@@ -300,7 +300,7 @@ const ContactUsPage = () => {
                 id="terms"
                 name="terms"
                 type="checkbox"
-                className="w-4 h-4 border border-velvet-700 rounded bg-velvet-900 focus:ring-3 focus:ring-amber-400 transition-all duration-300"
+                className="w-4 h-4 border border-velvet-700 rounded-sm bg-velvet-900 focus:ring-3 focus:ring-amber-400 transition-all duration-300"
                 checked={formData.terms}
                 onChange={handleChange}
                 onBlur={() => {

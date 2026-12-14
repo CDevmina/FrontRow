@@ -166,13 +166,13 @@ function ManageBookings() {
             <div className="flex justify-end space-x-2">
               <button
                 onClick={handleConfirmDelete}
-                className="bg-amber-400 text-velvet-900 px-4 py-2 rounded hover:bg-amber-300"
+                className="bg-amber-400 text-velvet-900 px-4 py-2 rounded-sm hover:bg-amber-300"
               >
                 Delete
               </button>
               <button
                 onClick={handleCancelDelete}
-                className="bg-velvet-600 text-paper px-4 py-2 rounded hover:bg-velvet-700"
+                className="bg-velvet-600 text-paper px-4 py-2 rounded-sm hover:bg-velvet-700"
               >
                 Cancel
               </button>

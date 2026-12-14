@@ -135,7 +135,7 @@ const ProfilePages = () => {
               <Button
                 text="CHANGE PASSWORD"
                 url="/changepass"
-                className="!font-body !font-bold bg-primary text-paper py-1 md:py-2 px-2 md:px-4 text-[18px] md:text-[24px] focus:outline-none"
+                className="!font-body font-bold! bg-primary text-paper py-1 md:py-2 px-2 md:px-4 text-[18px] md:text-[24px] focus:outline-hidden"
               />
             }
             isPasswordSection

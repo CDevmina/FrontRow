@@ -48,7 +48,7 @@ const Header = () => {
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         scrolled || open
           ? "bg-velvet-900/85 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl"
-          : "bg-gradient-to-b from-velvet-950/80 to-transparent"
+          : "bg-linear-to-b from-velvet-950/80 to-transparent"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-8 px-4 md:h-20 md:px-8">
@@ -124,7 +124,7 @@ const Header = () => {
               Log in
             </Link>
           )}
-          <Link to="/booking" className="btn-primary !px-5 !py-2.5">
+          <Link to="/booking" className="btn-primary px-5! py-2.5!">
             Book tickets
           </Link>
         </div>

@@ -9,11 +9,11 @@ const ErrorPage = ({ title, message, details }) => {
       <h1 className="text-4xl font-bold mb-4">{title}</h1>
       <p className="text-lg mb-4">{message}</p>
       {details && (
-        <pre className="bg-secondary p-4 rounded mb-4">{details}</pre>
+        <pre className="bg-secondary p-4 rounded-sm mb-4">{details}</pre>
       )}
       <button
         onClick={() => navigate(-1)}
-        className="bg-secondary text-velvet-900 py-2 px-4 rounded hover:bg-amber-300 transition"
+        className="bg-secondary text-velvet-900 py-2 px-4 rounded-sm hover:bg-amber-300 transition"
       >
         Go Back
       </button>

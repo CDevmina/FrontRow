@@ -12,7 +12,7 @@ function TextInput({ label, id, name, value, onChange }) {
         name={name}
         value={value}
         onChange={onChange}
-        className="mt-1 p-2 w-full border border-gray-300 rounded-md shadow-sm focus:border-blue-200 focus:outline-none text-black"
+        className="mt-1 p-2 w-full border border-gray-300 rounded-md shadow-xs focus:border-blue-200 focus:outline-hidden text-black"
       />
     </div>
   );
