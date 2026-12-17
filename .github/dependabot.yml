@@ -17,6 +17,12 @@ updates:
     directory: /backend
     schedule:
       interval: monthly
+    ignore:
+      # Node majors are moved by hand to the next LTS (even) release, together
+      # with node-version in the workflows. Odd majors like 25 are short-lived
+      # and were already end-of-life when Dependabot offered one.
+      - dependency-name: node
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /
