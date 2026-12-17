@@ -46,6 +46,17 @@
   }
 }
 
+/*
+  Tailwind 4 dropped the pointer cursor that v3 gave every button. Put it
+  back so seats, showtimes and the other buttons still look clickable.
+*/
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
 @utility btn-primary {
   @apply inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-sm font-bold text-velvet-900 transition hover:bg-amber-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
 }

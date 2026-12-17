@@ -1,5 +1,5 @@
 # Stage 1: Build Stage
-FROM node:20-alpine as build
+FROM node:24-alpine AS build
 
 # Define build arguments for environment variables
 ARG VITE_PAYPAL_CLIENT_ID
