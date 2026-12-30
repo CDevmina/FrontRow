@@ -335,7 +335,7 @@ function LiveSeatsDemo() {
           <p className="mt-5 leading-relaxed text-paper/70">
             Everyone choosing seats for the same showtime shares one live map.
             Pick a seat and it turns pink for everyone else straight away. It
-            stays held for 15 minutes or until you pay, then it&apos;s sold or
+            stays held for 5 minutes or until you pay, then it&apos;s sold or
             back on sale.
           </p>
           <p className="mt-4 text-sm text-paper/50">
@@ -378,8 +378,8 @@ function LiveSeatsDemo() {
 
 const steps = [
   ["Choose a showtime", "Filter by film, hall and day. Every showtime lists its format and price."],
-  ["Grab your seats", "Up to six. They're held for you for 15 minutes while you check out."],
-  ["Pay with PayPal", "The PayPal sandbox handles payment. No real card is charged."],
+  ["Grab your seats", "Up to six. They're held for you for 5 minutes while you check out."],
+  ["Check out", "Payment runs in demo mode: Pay Now confirms the booking and nothing is charged."],
   ["Show the QR code", "Your ticket lives under My tickets with a QR code for the door."],
 ];
 

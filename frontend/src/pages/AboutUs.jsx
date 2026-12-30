@@ -14,8 +14,8 @@ const lifecycle = [
   },
   {
     title: "You tap a seat",
-    body: "A booking session is written to Redis with a 15 minute expiry, and the seat is broadcast as held to everyone else in the room.",
-    tech: "Redis  EX 900",
+    body: "A booking session is written to Redis with a 5 minute expiry, and the seat is broadcast as held to everyone else in the room.",
+    tech: "Redis  EX 300",
   },
   {
     title: "Someone else taps it too",
@@ -24,12 +24,12 @@ const lifecycle = [
   },
   {
     title: "You pay",
-    body: "PayPal's sandbox confirms the payment, the booking is saved to MongoDB, and the seat turns sold on every open map.",
+    body: "Payment runs in demo mode, so nothing is charged. The booking is saved to MongoDB, and the seat turns sold on every open map.",
     tech: "MongoDB  seats-booked",
   },
   {
     title: "Or you walk away",
-    body: "The Redis key runs out after 15 minutes and the seat goes back on sale without anyone cleaning up.",
+    body: "The Redis key runs out after 5 minutes and the seat goes back on sale without anyone cleaning up.",
     tech: "seats-unlocked",
   },
 ];
@@ -42,7 +42,7 @@ const stack = [
   ["Redis", "Booking sessions that expire on their own"],
   ["MongoDB", "Films, showtimes, users and bookings"],
   ["JWT", "Login sessions for the API"],
-  ["PayPal sandbox", "Checkout without real money"],
+  ["Demo payments", "Checkout without real money"],
 ];
 
 export default function AboutUs() {

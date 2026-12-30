@@ -295,9 +295,10 @@ const Payment = () => {
     const ticketCost =
       adultTickets * showtimeDetails.adultTicketPrice +
       childTickets * showtimeDetails.kidTicketPrice;
-    const vat = ticketCost * 0.145;
     const discountAmount = ticketCost * discount;
-    const total = ticketCost + vat - discountAmount;
+    const total = ticketCost - discountAmount;
+    // Ticket prices already include 14.5% VAT, so this is the part of the total that's tax
+    const vat = (total * 0.145) / 1.145;
 
     return {
       subTotal: ticketCost.toFixed(2),
