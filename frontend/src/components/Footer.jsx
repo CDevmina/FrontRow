@@ -12,8 +12,8 @@ const Footer = () => (
         </Link>
         <p className="mt-4 max-w-sm text-sm leading-relaxed text-paper/60">
           A cinema booking demo. Pick a showtime, grab seats while other people
-          watch them change in real time, and pay with a PayPal sandbox
-          account. No real tickets, no real money.
+          watch them change in real time, and check out in demo mode. No real
+          tickets, no real money.
         </p>
       </div>
       <nav aria-label="Site">

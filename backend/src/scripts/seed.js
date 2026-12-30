@@ -85,12 +85,14 @@ const CINEMAS = [
 ];
 const TIMES = ['10:30AM', '02:00PM', '06:30PM', '09:15PM'];
 
+// Counts from today in Colombo, where the cinemas are. The nightly run starts
+// at 20:43 UTC, when it's already the next day there.
 function nextDays(n) {
   const days = [];
-  const start = new Date();
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Colombo' });
   for (let i = 0; i < n; i += 1) {
-    const d = new Date(start);
-    d.setDate(start.getDate() + i);
+    const d = new Date(`${today}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + i);
     days.push(d.toISOString().slice(0, 10));
   }
   return days;

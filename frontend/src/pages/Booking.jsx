@@ -7,11 +7,12 @@ import { getMovies } from "../utils/apiService";
 
 const ALL = "all";
 
+// Showtimes are in Colombo time, so "today" is too, wherever the visitor is.
+const todayInColombo = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Colombo" });
+
 const dayLabel = (iso) => {
   const d = new Date(`${iso}T00:00:00`);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const diff = Math.round((d - today) / 86400000);
+  const diff = Math.round((d - new Date(`${todayInColombo()}T00:00:00`)) / 86400000);
   return {
     top: diff === 0 ? "Today" : diff === 1 ? "Tomorrow" : d.toLocaleDateString(undefined, { weekday: "short" }),
     num: d.getDate(),
@@ -74,7 +75,8 @@ export default function Booking() {
     const all = movies.flatMap((m) =>
       m.cinemas.flatMap((c) => c.formats.flatMap((f) => f.showtimes.map((t) => t.date))),
     );
-    return [...new Set(all)].sort();
+    const today = todayInColombo();
+    return [...new Set(all)].filter((d) => d >= today).sort();
   }, [movies]);
 
   const halls = useMemo(

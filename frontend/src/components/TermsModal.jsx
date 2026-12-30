@@ -3,22 +3,22 @@ import PropTypes from "prop-types";
 export default function TermsModal({ onAgree, onDisagree }) {
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-velvet-950 bg-opacity-50"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-velvet-950/70"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
     >
-      <div className="relative bg-white dark:bg-gray-700 rounded-lg shadow-lg w-full max-w-2xl mx-4 p-6">
+      <div className="relative border border-velvet-600 bg-velvet-800 rounded-lg shadow-lg w-full max-w-2xl mx-4 p-6">
         <header className="flex justify-between items-center mb-4">
           <h3
             id="modal-title"
-            className="text-xl font-semibold text-gray-900 dark:text-white"
+            className="text-xl font-semibold text-paper"
           >
             Front Row Terms and Conditions
           </h3>
           <button
             type="button"
-            className="text-paper/60 hover:text-gray-900 rounded-lg text-sm w-8 h-8"
+            className="text-paper/60 hover:text-paper rounded-lg text-sm w-8 h-8"
             onClick={onDisagree}
             aria-label="Close modal"
           >
@@ -42,7 +42,7 @@ export default function TermsModal({ onAgree, onDisagree }) {
         </header>
 
         <main className="space-y-4">
-          <ul className="list-disc pl-5 text-base leading-relaxed text-paper/50 dark:text-gray-400">
+          <ul className="list-disc pl-5 text-base leading-relaxed text-paper/80">
             <li>
               The website is for personal use only. Do not use it for commercial
               purposes or in any way that is unlawful or harmful.
@@ -73,7 +73,7 @@ export default function TermsModal({ onAgree, onDisagree }) {
               conditions.
             </li>
           </ul>
-          <p className="text-base leading-relaxed dark:text-red-500">
+          <p className="text-base leading-relaxed text-paper">
             Front Row is a demo site. No real tickets are sold and no money
             changes hands.
           </p>
@@ -82,14 +82,14 @@ export default function TermsModal({ onAgree, onDisagree }) {
         <footer className="flex justify-end mt-6 space-x-3">
           <button
             type="button"
-            className="py-2.5 px-5 text-sm font-medium text-gray-900 bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:ring-4 focus:outline-hidden focus:ring-gray-100 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
+            className="py-2.5 px-5 text-sm font-medium text-paper rounded-lg border border-paper/25 hover:border-paper/60 hover:bg-paper/5 focus:ring-4 focus:outline-hidden focus:ring-paper/20"
             onClick={onDisagree}
           >
             Disagree
           </button>
           <button
             type="button"
-            className="text-paper bg-[#e5090f] hover:bg-[#c1080c] focus:ring-4 focus:outline-hidden focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-800"
+            className="text-paper bg-[#e5090f] hover:bg-[#c1080c] focus:ring-4 focus:outline-hidden focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center"
             onClick={onAgree}
           >
             Agree
